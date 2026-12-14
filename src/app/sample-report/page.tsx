@@ -35,7 +35,7 @@ const DOT: Record<Severity, string> = {
 /** Colour lives in the dot only; the label stays `text-ink` so it reads in both themes. */
 function SeverityBadge({ level }: { level: Severity }) {
   return (
-    <span className="inline-flex items-center gap-2 border border-line px-2.5 py-0.5 font-mono text-xs font-semibold text-ink">
+    <span className="inline-flex items-center gap-2 whitespace-nowrap border border-line px-2.5 py-0.5 font-mono text-xs font-semibold text-ink">
       <span className={`h-2 w-2 rounded-full ${DOT[level]}`} aria-hidden />
       {level}
     </span>
@@ -240,19 +240,21 @@ export default function SampleReport() {
               <caption className="sr-only">Findings at a glance</caption>
               <thead className="bg-elevated font-mono text-xs text-ink-dim">
                 <tr>
-                  <th scope="col" className="px-4 py-3 font-medium">ID</th>
-                  <th scope="col" className="px-4 py-3 font-medium">Finding</th>
-                  <th scope="col" className="px-4 py-3 font-medium">Severity</th>
+                  <th scope="col" className="px-2 py-3 font-medium sm:px-4">ID</th>
+                  <th scope="col" className="px-2 py-3 font-medium sm:px-4">Finding</th>
+                  <th scope="col" className="px-2 py-3 font-medium sm:px-4">CVSS 3.1</th>
+                  <th scope="col" className="px-2 py-3 font-medium sm:px-4">Severity</th>
                 </tr>
               </thead>
               <tbody>
                 {FINDINGS.map((f) => (
                   <tr key={f.id} className="border-t border-line bg-surface">
-                    <td className="px-4 py-3 font-mono text-ink-dim">
+                    <td className="whitespace-nowrap px-2 py-3 font-mono text-ink-dim sm:px-4">
                       <a href={`#${f.id}`} className="text-red-blood hover:underline">{f.id}</a>
                     </td>
-                    <td className="px-4 py-3 text-ink">{f.title}</td>
-                    <td className="px-4 py-3"><SeverityBadge level={f.severity} /></td>
+                    <td className="px-2 py-3 text-ink sm:px-4">{f.title}</td>
+                    <td className="px-2 py-3 font-mono text-ink sm:px-4">{f.cvss.score.toFixed(1)}</td>
+                    <td className="px-2 py-3 sm:px-4"><SeverityBadge level={f.severity} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -267,6 +269,7 @@ export default function SampleReport() {
                 <div className="flex flex-wrap items-center gap-3">
                   <span className="font-mono text-sm text-ink-dim">{f.id}</span>
                   <SeverityBadge level={f.severity} />
+                  <span className="font-mono text-sm text-ink">CVSS {f.cvss.score.toFixed(1)}</span>
                 </div>
                 <h3 className="mt-3 font-mono text-xl font-semibold leading-snug text-ink">{f.title}</h3>
                 <p className="mt-2 font-mono text-xs leading-relaxed text-ink-dim">{f.classification}</p>
@@ -275,6 +278,10 @@ export default function SampleReport() {
                   <div className="grid gap-x-4 gap-y-1 border-t border-line py-3 text-sm sm:grid-cols-[8rem_1fr]">
                     <dt className="text-ink-dim">Where</dt>
                     <dd className="break-words font-mono text-ink">{f.where}</dd>
+                  </div>
+                  <div className="grid gap-x-4 gap-y-1 border-t border-line py-3 text-sm sm:grid-cols-[8rem_1fr]">
+                    <dt className="text-ink-dim">CVSS 3.1 vector</dt>
+                    <dd className="break-all font-mono text-[12.5px] text-ink">{f.cvss.vector}</dd>
                   </div>
                   <div className="grid gap-x-4 gap-y-1 border-t border-line py-3 text-sm sm:grid-cols-[8rem_1fr]">
                     <dt className="text-ink-dim">What happens</dt>
@@ -357,11 +364,16 @@ export default function SampleReport() {
       {/* ------------------------------------------------------------ rubric */}
       <section id="rubric" className="mt-20 scroll-mt-24">
         <Reveal>
-          <SectionHeading index="05 / SEVERITY" title="How severity is rated" sub="Judged by how easy the problem is to exploit and how much it exposes." />
+          <SectionHeading
+            index="05 / SEVERITY"
+            title="How severity is rated"
+            sub="Every finding is scored with CVSS v3.1, and the severity label is the band the base score falls in. The vector is shown with each finding so you can check the score."
+          />
           <div className="space-y-px border border-line bg-line">
             {SEVERITY_RUBRIC.map((r) => (
-              <div key={r.level} className="grid gap-x-6 gap-y-2 bg-surface p-5 sm:grid-cols-[8rem_1fr_11rem] sm:items-baseline">
+              <div key={r.level} className="grid gap-x-6 gap-y-2 bg-surface p-5 sm:grid-cols-[8rem_7rem_1fr_11rem] sm:items-baseline">
                 <div><SeverityBadge level={r.level} /></div>
+                <p className="font-mono text-xs text-ink">{r.range}</p>
                 <p className="text-sm leading-relaxed text-ink-dim">{r.meaning}</p>
                 <p className="font-mono text-xs text-ink">{r.target}</p>
               </div>

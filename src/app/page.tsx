@@ -19,7 +19,7 @@ import {
 
 const REPORT_CONTENTS = [
   'A one-page summary for leadership, in plain language.',
-  'Every finding with its severity, the evidence, and the steps to reproduce it.',
+  'Every finding with its CVSS v3.1 score and severity, the evidence, and the steps to reproduce it.',
   'A specific fix for each finding, written for your stack where I can.',
   'A detection note per finding: what your logs would show if someone used this path, and what alert would catch it.',
   'One retest of critical and high findings after you ship the fixes.',
@@ -30,11 +30,16 @@ const EXAMPLE_FINDING = [
   {
     label: 'What happens',
     value:
-      "Changing the order number in the request returns another customer's order. The server checks that you are logged in but not that the order is yours.",
+      "Changing the order number in the request returns another customer's order, and the same missing check lets you cancel it. The server checks that you are logged in but not that the order is yours.",
+  },
+  {
+    label: 'CVSS 3.1',
+    value: '7.1 High · CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N',
+    mono: true,
   },
   {
     label: 'Impact',
-    value: 'Names, addresses, and purchases of every customer are open to any account holder.',
+    value: 'Names, addresses, and purchases of every customer are open to any account holder, and pending orders can be cancelled by anyone.',
   },
   {
     label: 'Fix',
@@ -253,7 +258,7 @@ export default function Home() {
                       className="grid gap-x-4 gap-y-1 border-t border-line py-3 text-sm sm:grid-cols-[6.5rem_1fr]"
                     >
                       <dt className="text-ink-dim">{r.label}</dt>
-                      <dd className={r.mono ? 'font-mono text-ink' : 'leading-relaxed text-ink'}>{r.value}</dd>
+                      <dd className={r.mono ? 'break-all font-mono text-ink' : 'leading-relaxed text-ink'}>{r.value}</dd>
                     </div>
                   ))}
                 </dl>

@@ -20,6 +20,8 @@ export type SampleFinding = {
   id: string;
   title: string;
   severity: Severity;
+  /** CVSS v3.1 base score and vector. The severity label is the score's band (see SEVERITY_RUBRIC). */
+  cvss: { score: number; vector: string };
   /** One-line classification: OWASP category and CWE. */
   classification: string;
   where: string;
@@ -49,7 +51,7 @@ export const SAMPLE_META = {
 
 export const SUMMARY_PLAIN = [
   'ShopLab’s storefront is in reasonable shape on the basics: it resists SQL injection, sessions are handled sensibly, and payment details never touch the application. The serious problems are all in who is allowed to do what.',
-  'One finding is critical: anyone on the internet can change the product catalogue, with no login at all. Two are high: a password-reset link keeps working after it has been used, and any logged-in customer can read other customers’ orders. These three should be fixed before the next release.',
+  'One finding is critical: anyone on the internet can change the product catalogue and download the customer list, with no login at all. Two are high: a password-reset link keeps working after it has been used, and any logged-in customer can read, and cancel, other customers’ orders. These three should be fixed before the next release.',
   'The remaining three are medium or low and can be scheduled into normal work.',
 ] as const;
 
@@ -85,26 +87,27 @@ export const METHOD_STEPS = [
   { title: 'Write it for two readers', body: 'A summary for leadership, and the exact fix and detection note for the engineers.' },
 ] as const;
 
-export const SEVERITY_RUBRIC: { level: Severity; meaning: string; target: string }[] = [
-  { level: 'Critical', meaning: 'Easy to exploit and gives an attacker control of data or functions across the whole application.', target: 'Fix before the next release' },
-  { level: 'High', meaning: 'Realistic to exploit and exposes many users’ data or lets an attacker act as another user.', target: 'Fix before the next release' },
-  { level: 'Medium', meaning: 'Needs some conditions to be met, or has limited impact on its own.', target: 'Schedule into normal work' },
-  { level: 'Low', meaning: 'Little direct impact; worth fixing as hardening.', target: 'Fix when convenient' },
+export const SEVERITY_RUBRIC: { level: Severity; range: string; meaning: string; target: string }[] = [
+  { level: 'Critical', range: '9.0 to 10.0', meaning: 'Easy to exploit and gives an attacker control of data or functions across the whole application.', target: 'Fix before the next release' },
+  { level: 'High', range: '7.0 to 8.9', meaning: 'Realistic to exploit and exposes many users’ data or lets an attacker act as another user.', target: 'Fix before the next release' },
+  { level: 'Medium', range: '4.0 to 6.9', meaning: 'Needs some conditions to be met, or has limited impact on its own.', target: 'Schedule into normal work' },
+  { level: 'Low', range: '0.1 to 3.9', meaning: 'Little direct impact; worth fixing as hardening.', target: 'Fix when convenient' },
 ];
 
 export const FINDINGS: SampleFinding[] = [
   {
     id: 'F-01',
-    title: 'The product-management API can be used without logging in',
+    title: 'The admin API can be used without logging in',
     severity: 'Critical',
+    cvss: { score: 9.1, vector: 'CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N' },
     classification: 'OWASP API Security 2023 API5 (Broken Function Level Authorization) · CWE-306',
-    where: 'PUT /api/admin/products/{id}',
+    where: 'PUT /api/admin/products/{id} and GET /api/admin/customers/export',
     whatHappens:
-      'The admin routes are not behind the authentication check that protects the rest of the API. A request with no credentials at all is accepted and changes the product.',
+      'The admin routes are not behind the authentication check that protects the rest of the API. A request with no credentials at all is accepted: it changes a product, and it returns the customer list.',
     steps: [
       'Send the request below with no Authorization header and no cookie.',
       'The API answers 200 and the product price on the storefront changes.',
-      'Repeat with a delete request: the product disappears from the catalogue.',
+      'Send a request for the customer export, again with no credentials: the API returns every customer’s name and email address.',
     ],
     evidence: `PUT /api/admin/products/58 HTTP/1.1
 Host: staging.shoplab.example
@@ -113,9 +116,15 @@ Content-Type: application/json
 {"price": 1}
 
 HTTP/1.1 200 OK
-{"id":58,"name":"(product name)","price":1}`,
+{"id":58,"name":"(product name)","price":1}
+
+GET /api/admin/customers/export HTTP/1.1
+Host: staging.shoplab.example
+
+HTTP/1.1 200 OK
+[{"name":"(customer)","email":"(email)"}, ...]`,
     impact:
-      'Anyone on the internet can change prices, hide products or delete the catalogue. Setting a price to ₹1 would let an attacker place real orders at that price.',
+      'Anyone on the internet can change prices, hide products or download the customer list. Setting a price to ₹1 would let an attacker place real orders at that price.',
     fix: [
       'Mount the admin router behind authentication and an admin-role check, and deny by default: any new route under /api/admin/ should be protected without anyone having to remember.',
       'Do the role check on the server from the verified session, not from a value the client sends.',
@@ -132,6 +141,7 @@ HTTP/1.1 200 OK
     id: 'F-02',
     title: 'Password-reset links keep working after they have been used',
     severity: 'High',
+    cvss: { score: 7.4, vector: 'CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N' },
     classification: 'OWASP API Security 2023 API2 (Broken Authentication) · CWE-640',
     where: 'POST /api/auth/reset-password',
     whatHappens:
@@ -166,14 +176,16 @@ HTTP/1.1 200 OK
     id: 'F-03',
     title: 'Any logged-in user can read other customers’ orders',
     severity: 'High',
+    cvss: { score: 7.1, vector: 'CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N' },
     classification: 'OWASP API Security 2023 API1 (Broken Object Level Authorization) · CWE-639',
     where: 'GET /api/orders/{id}',
     whatHappens:
-      'Changing the order number in the request returns another customer’s order. The server checks that you are logged in but not that the order is yours.',
+      'Changing the order number in the request returns another customer’s order, and the same missing check lets a user cancel another customer’s pending order. The server checks that you are logged in but not that the order is yours.',
     steps: [
       'Log in as the customer account and open one of your own orders. Note the order number in the request.',
       'Replace it with a neighbouring number.',
       'The API returns that order, including the name and delivery address.',
+      'Send a cancel request for a neighbouring pending order: the API cancels it.',
     ],
     evidence: `GET /api/orders/1043 HTTP/1.1
 Host: staging.shoplab.example
@@ -182,7 +194,7 @@ Authorization: Bearer (customer account token)
 HTTP/1.1 200 OK
 {"id":1043,"customer":"(another customer)","address":"(address)","items":[...]}`,
     impact:
-      'Names, addresses and purchases of every customer are open to any account holder. Order numbers are sequential, so all of them can be collected with a short script.',
+      'Names, addresses and purchases of every customer are open to any account holder, and pending orders can be cancelled by anyone. Order numbers are sequential, so all of them can be collected with a short script.',
     fix: [
       'Before returning an order, check on the server that it belongs to the requesting user: add the user to the query, not only the order number.',
       'Do not rely on order numbers being hard to guess. Switching to random identifiers helps, but it does not replace the ownership check.',
@@ -199,6 +211,7 @@ HTTP/1.1 200 OK
     id: 'F-04',
     title: 'Login has no limit on repeated attempts',
     severity: 'Medium',
+    cvss: { score: 5.9, vector: 'CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N' },
     classification: 'OWASP API Security 2023 API2 (Broken Authentication) · CWE-307',
     where: 'POST /api/auth/login',
     whatHappens:
@@ -228,6 +241,7 @@ HTTP/1.1 200 OK
     id: 'F-05',
     title: 'Product reviews can run script in other visitors’ browsers',
     severity: 'Medium',
+    cvss: { score: 5.4, vector: 'CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N' },
     classification: 'OWASP Top 10 2021 A03 (Injection) · CWE-79',
     where: 'POST /api/products/{id}/reviews, shown on the product page',
     whatHappens:
@@ -255,6 +269,7 @@ Product page as another user: alert shown, origin = staging.shoplab.example`,
     id: 'F-06',
     title: 'Error responses reveal internal details',
     severity: 'Low',
+    cvss: { score: 3.7, vector: 'CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N' },
     classification: 'OWASP API Security 2023 API8 (Security Misconfiguration) · CWE-209',
     where: 'Any route, when sent malformed JSON',
     whatHappens:

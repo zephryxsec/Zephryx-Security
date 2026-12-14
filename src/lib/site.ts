@@ -386,7 +386,7 @@ export const SERVICES: Service[] = [
       'Token handling (JWT misconfiguration, key confusion, replay)',
     ],
     deliverables: [
-      'Every finding with its severity, the evidence, the steps to reproduce it, and a specific fix',
+      'Every finding with its CVSS v3.1 score and severity, the evidence, the steps to reproduce it, and a specific fix',
       'A detection note per finding: what your logs would show, and what alert would catch it',
       ...REPORT_ITEMS,
     ],
@@ -415,7 +415,7 @@ export const SERVICES: Service[] = [
       'Exploitation, only if you allow it',
     ],
     deliverables: [
-      'Every finding with its severity, the evidence, the steps to reproduce it, and a specific fix',
+      'Every finding with its CVSS v3.1 score and severity, the evidence, the steps to reproduce it, and a specific fix',
       'A detection note per finding: what your logs would show, and what alert would catch it',
       ...REPORT_ITEMS,
     ],
@@ -446,7 +446,7 @@ export const SERVICES: Service[] = [
     ],
     deliverables: [
       'An attack-path map, not just a findings list — see which fix collapses which path',
-      'Every finding with its severity, the evidence, the steps to reproduce it, and a specific fix',
+      'Every finding with its CVSS v3.1 score and severity, the evidence, the steps to reproduce it, and a specific fix',
       'A detection note per finding: what your logs would show, and what alert would catch it',
       ...REPORT_ITEMS,
     ],
@@ -614,7 +614,7 @@ export const FAQ: FaqItem[] = [
   },
   {
     q: 'What do I receive at the end?',
-    a: 'A written report with a leadership summary, every finding with severity, evidence, and steps to reproduce, a specific fix for each one, and a detection note. Then a live debrief call with your team.',
+    a: 'A written report with a leadership summary, every finding with its CVSS v3.1 score, evidence, and steps to reproduce, a specific fix for each one, and a detection note. Then a live debrief call with your team.',
   },
   {
     q: 'Is a retest included?',
