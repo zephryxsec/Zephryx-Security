@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import Cta from '@/components/Cta';
 import Reveal from '@/components/Reveal';
 import SectionHeading from '@/components/SectionHeading';
@@ -142,6 +143,11 @@ export default function Pricing() {
         <Reveal>
           <SectionHeading index="03 / INCLUDED" title="Included in every engagement" />
           <Bullets items={INCLUDED_IN_EVERY_ENGAGEMENT} mark="✓" />
+          <p className="mt-5 text-sm">
+            <Link href="/sample-report/" className="font-mono text-red-blood hover:underline">
+              See what the report looks like <span aria-hidden>→</span>
+            </Link>
+          </p>
         </Reveal>
         <Reveal delay={60}>
           <SectionHeading index="04 / EXCLUDED" title="Not included" />

@@ -223,6 +223,11 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
+              <p className="mt-6">
+                <Link href="/sample-report/" className="font-mono text-sm text-red-blood hover:underline">
+                  Read a full sample report <span aria-hidden>→</span>
+                </Link>
+              </p>
             </div>
           </Reveal>
 

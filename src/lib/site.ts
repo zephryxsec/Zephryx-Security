@@ -161,6 +161,7 @@ export const NAV = [
   { href: '/services/', label: 'Services', cmd: 'ls', external: false, header: true },
   { href: '/pricing/', label: 'Pricing', cmd: 'quote', external: false, header: true },
   { href: '/process/', label: 'Process', cmd: 'run', external: false, header: true },
+  { href: '/sample-report/', label: 'Sample report', cmd: 'cat', external: false, header: false },
   { href: '/about/', label: 'About', cmd: 'whoami', external: false, header: true },
   { href: SITE.parentUrl, label: 'zephryx.in', cmd: 'parent', external: true, header: true },
   { href: '/contact/', label: 'Contact', cmd: 'handshake', external: false, header: false },
