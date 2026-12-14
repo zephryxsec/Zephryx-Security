@@ -28,8 +28,12 @@ export default function Privacy() {
 
       <div className="mt-10 space-y-8 text-[15px] leading-relaxed text-ink-dim">
         <p>
-          This site does not run analytics, does not use tracking cookies, and does not load any
-          third-party script. The only thing it collects is what you submit through the form on the{' '}
+          This site does not use tracking cookies and does not load any third-party script. It
+          counts page views without cookies: for each page opened, it records the page, the
+          hostname of the site you came from, and your country as worked out by Cloudflare, which
+          hosts the site. Those counts do not include your IP address or browser details, and
+          they skip visits from browsers that send Do Not Track or Global Privacy Control. Beyond
+          that, the only thing it collects is what you submit through the form on the{' '}
           <Link href="/contact/" className="text-red-blood hover:underline">
             contact page
           </Link>

@@ -51,7 +51,7 @@ export const ENGAGEMENT = {
 };
 
 /** Bump whenever /privacy/ changes; stored with each lead's consent record. */
-export const PRIVACY_NOTICE_VERSION = '2026-10-17';
+export const PRIVACY_NOTICE_VERSION = '2026-12-14';
 
 /** Caps shared by the form and the Worker so the two cannot drift apart. */
 export const FORM_LIMITS = {
