@@ -29,13 +29,20 @@ export default function Footer() {
               </a>
               .
             </p>
+            <p className="mt-3 font-mono text-[11px] leading-relaxed text-ink-faint">
+              <a
+                href={`mailto:${MAILBOX.address}`}
+                className="text-red-blood/80 hover:text-red-blood"
+              >
+                {MAILBOX.address}
+              </a>
+            </p>
             {LEGAL ? <p className="mt-3 text-sm leading-relaxed text-ink-dim">{LEGAL.line}</p> : null}
           </div>
 
           <nav aria-label="Footer">
             <h3 className="mb-4 font-mono text-[11px] tracking-[0.3em] text-ink-faint">ROUTES</h3>
             <ul className="space-y-2.5">
-              {/* zephryx.in already has its own link in the CONTACT column below. */}
               {NAV.filter((item) => !item.external).map((item) => (
                 <li key={item.href}>
                   <Link
@@ -73,38 +80,24 @@ export default function Footer() {
             </ul>
           </nav>
 
-          <div>
-            <h3 className="mb-4 font-mono text-[11px] tracking-[0.3em] text-ink-faint">CONTACT</h3>
-            <ul className="space-y-2.5">
-              <li>
-                <a
-                  href={`mailto:${MAILBOX.address}`}
-                  className="font-mono text-sm text-ink-dim transition-colors hover:text-red-blood"
-                >
-                  {MAILBOX.address}
-                </a>
-              </li>
-              {/* Sibling sites, rendered from NETWORK in site.ts. These were
-                  written out by hand, which is how the parent kept its
-                  "research & writeups" label months after the research moved to
-                  its own domain, and how the research site ended up unlisted. */}
+          <nav aria-label="The Zephryx network">
+            <h3 className="mb-4 font-mono text-[11px] tracking-[0.3em] text-ink-faint">NETWORK</h3>
+            <ul className="space-y-3.5">
               {NETWORK.map((site) => (
                 <li key={site.href}>
-                  <a
-                    href={site.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-2 font-mono text-sm text-ink-dim transition-colors hover:text-red-blood"
-                  >
-                    {site.host} — {site.blurb}
-                    <span className="text-ink-faint transition-transform duration-300 group-hover:translate-x-0.5 group-hover:text-red-blood">
-                      ↗
+                  <a href={site.href} target="_blank" rel="noopener noreferrer" className="group block">
+                    <span className="flex items-center gap-1.5 font-mono text-sm text-ink-dim transition-colors group-hover:text-red-blood">
+                      {site.host}
+                      <span className="text-[10px] text-ink-faint" aria-hidden>
+                        ↗
+                      </span>
                     </span>
+                    <span className="mt-0.5 block text-[11px] text-ink-faint">{site.blurb}</span>
                   </a>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
         </div>
 
         <div className="mt-10 flex flex-col gap-3 border-t border-line/60 pt-6 font-mono text-[11px] text-ink-faint sm:flex-row sm:items-center sm:justify-between">

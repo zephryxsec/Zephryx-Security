@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { type ReactNode, useEffect, useState } from 'react';
 import { MODE, NAV, SITE } from '@/lib/site';
 import ZephryxMark from '@/components/ZephryxMark';
+import ThemeToggle from '@/components/ThemeToggle';
 
 /** Renders `Link` for an internal route, or a new-tab anchor for `external` — see NAV in site.ts. */
 function NavLink({
@@ -162,17 +163,21 @@ export default function Nav() {
           </Link>
         </nav>
 
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          className="flex h-9 w-9 flex-col items-center justify-center gap-1.5 border border-line lg:hidden"
-        >
-          <span className={`h-px w-4 bg-ink transition-all duration-300 ${open ? 'translate-y-[3.5px] rotate-45' : ''}`} />
-          <span className={`h-px w-4 bg-ink transition-all duration-300 ${open ? '-translate-y-[3.5px] -rotate-45' : ''}`} />
-        </button>
+        <div className="flex items-center gap-2.5">
+          <ThemeToggle />
+
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            className="flex h-9 w-9 flex-col items-center justify-center gap-1.5 border border-line lg:hidden"
+          >
+            <span className={`h-px w-4 bg-ink transition-all duration-300 ${open ? 'translate-y-[3.5px] rotate-45' : ''}`} />
+            <span className={`h-px w-4 bg-ink transition-all duration-300 ${open ? '-translate-y-[3.5px] -rotate-45' : ''}`} />
+          </button>
+        </div>
       </div>
 
       <div
