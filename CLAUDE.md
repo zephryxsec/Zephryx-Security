@@ -82,7 +82,15 @@ Two rules worth stating outright:
   `npm run build`.
 - The CSP is `default-src 'self'`. Any external script, font or analytics
   origin needs `public/_headers` widened first, and that should be a
-  deliberate decision rather than a fix for a broken embed.
+  deliberate decision rather than a fix for a broken embed. `script-src` in
+  `_headers` is the fallback (`'unsafe-inline'`); on HTML the Worker replaces
+  it with a per-response nonce and adds the nonce to every inline `<script>`
+  (`serveAsset` in `worker/index.ts`). Page revalidation is disabled for that
+  HTML on purpose: a 304 would pair the old body with a new nonce.
+- Page views are counted by the Worker as one structured log line (`evt: "pv"`):
+  page, referrer hostname and country only. Never log an IP address, a user
+  agent or any identifier there, and keep the Do Not Track / Global Privacy
+  Control skip; `/privacy/` says exactly this and must change with it.
 - If this site ever adds anything a reader might copy — a rule, a hash, an
   IOC — follow `zephryx.in`'s standing copy-control rule (see that repo's
   `CLAUDE.md`): nothing that exists to be taken should require a scroll-drag

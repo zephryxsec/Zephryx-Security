@@ -114,6 +114,30 @@ it to `true` only after the prices, delivery times, reply window and
 retest policy in `site.ts` have been confirmed, then rebuild and deploy. In
 open mode `/api/waitlist` answers 503 and `/api/quote` accepts.
 
+## 4b. Page views and the CSP nonce
+
+**Page views.** The Worker writes one log line per page view (`evt: "pv"` with
+`path`, `ref`, `country`) and nothing else: no cookie, no IP address, no user
+agent. Read them in the Cloudflare dashboard: Workers & Pages →
+zephryx-security → Observability, then filter on `evt = pv` and group by `path`
+(or `ref` to see where visitors come from). Numbers are page loads, not unique
+people, and an occasional bot gets through the filter. Visitors who send Do Not
+Track or Global Privacy Control, prefetches and obvious bots are not counted.
+
+**CSP nonce.** HTML responses carry `script-src 'self' 'nonce-<random>'`, with
+the same nonce on each inline script. After a deploy, check the live site:
+
+```bash
+curl -sI https://security.zephryx.in/ | grep -i content-security-policy   # nonce, no unsafe-inline in script-src
+```
+
+then open the site with the browser console open and confirm there is no
+"Refused to execute inline script" message. Cloudflare's bot-detection script
+(`/cdn-cgi/challenge-platform/…`) is injected at the edge and is given the nonce
+by Cloudflare; if it is ever refused, the site still works, only that signal is
+lost. If `script-src` in `public/_headers` is edited so the Worker no longer
+finds it, pages fall back to the `_headers` policy unchanged.
+
 ## 5. Verifying
 
 ```bash

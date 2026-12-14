@@ -36,7 +36,11 @@
   Cache-Control: public, max-age=86400
 
 # NOTE on 'unsafe-inline' in script-src:
-#   A static Next.js App Router export ships small inline bootstrap/RSC scripts
-#   with no per-request nonce, so they require 'unsafe-inline' to execute. The
-#   policy still blocks external script origins, object/embed, base-tag and
-#   form-action hijacking, and framing.
+#   A static Next.js App Router export ships small inline bootstrap/RSC scripts,
+#   and a static file cannot carry a per-request nonce. So this value is the
+#   fallback only: worker/index.ts (serveAsset) replaces the exact text
+#   "script-src 'self' 'unsafe-inline'" with "script-src 'self' 'nonce-<random>'" on
+#   every HTML response and puts the same nonce on each inline <script>. If that
+#   text is edited here, the Worker leaves the response alone and this policy applies.
+#   Cloudflare's injected bot-detection script is given the nonce by Cloudflare,
+#   which reads it from the CSP header (see Cloudflare's JavaScript Detections docs).
