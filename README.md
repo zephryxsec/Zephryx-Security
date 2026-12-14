@@ -16,7 +16,7 @@ placeholders until the owner confirms them.
 - **Cloudflare Workers** serving `out/` as static assets, with `worker/index.ts`
   handling `/api/quote` and `/api/waitlist`
 
-Same shape as [zephryx.in](https://github.com/iamzephryx/zephryx.in) and
+Same shape as [zephryx.in](https://github.com/zephryxsec/zephryx.in) and
 [academy-site](https://github.com/zephryx-academy/academy-site), deployed as
 its own Worker so a bad push here can't take the other sites down.
 

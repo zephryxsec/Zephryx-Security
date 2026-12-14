@@ -348,7 +348,7 @@ export default function Home() {
                   className="group block p-4 transition-colors duration-300 hover:bg-elevated"
                 >
                   <span className="block break-words font-mono text-[13px] text-red-blood">
-                    github.com/iamzephryx <span aria-hidden>↗</span>
+                    {GITHUB_URL.replace(/^https:\/\//, '')} <span aria-hidden>↗</span>
                   </span>
                   <span className="mt-1.5 block text-sm leading-relaxed text-ink-dim">
                     The open-source tools and projects.
