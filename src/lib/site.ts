@@ -21,7 +21,7 @@ export const MAILBOX = {
   address: 'hello@security.zephryx.in',
 } as const;
 
-export const GITHUB_URL = 'https://github.com/iamzephryx';
+export const GITHUB_URL = 'https://github.com/zephryxsec';
 
 /** Policy page shared with `.well-known/security.txt` (`Policy:` line). */
 export const DISCLOSURE = {
