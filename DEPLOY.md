@@ -1,4 +1,4 @@
-# Deploying security.zephryx.in
+# Deploying services.zephryx.in
 
 The site is a static Next.js export (`out/`) served by a Cloudflare Worker
 that also answers `/api/quote` and `/api/waitlist`. This is a **separate Worker** from
@@ -33,7 +33,9 @@ so this has to be set in the dashboard, not the repo.
 ## 2. Custom domain
 
 In the Cloudflare dashboard: **Workers & Pages → zephryx-security → Settings
-→ Domains & Routes → Add → Custom domain**, and enter `security.zephryx.in`.
+→ Domains & Routes → Add → Custom domain**, and enter `services.zephryx.in`. Keep the old `security.zephryx.in` custom
+domain attached too: the Worker 301s it to the new host, and that only works
+while the old hostname still reaches this Worker.
 
 Cloudflare creates the DNS record itself — you do not need to add a CNAME by
 hand, and you should not, because a manually created record will conflict
@@ -62,8 +64,9 @@ Worker:
 `LEAD_FROM` must be a sender on a domain verified in Resend. `mail.zephryx.in`
 is already verified for the sibling sites' forms, so this reuses it.
 
-`hello@security.zephryx.in` is a real mailbox: `security.zephryx.in` is
-onboarded as its own custom domain in ProtonMail (Settings → Domain names),
+`hello@security.zephryx.in` is a real mailbox: `security.zephryx.in` (the
+mail domain, not the website host — the site itself moved to
+`services.zephryx.in`) is onboarded as its own custom domain in ProtonMail (Settings → Domain names),
 independent of the `zephryx.in` root domain's own mail setup — Cloudflare
 Email Routing stays disabled on the zone; this is unrelated to it. If that
 Proton domain onboarding is ever removed, `LEAD_TO` needs to move to an
@@ -128,7 +131,7 @@ Track or Global Privacy Control, prefetches and obvious bots are not counted.
 the same nonce on each inline script. After a deploy, check the live site:
 
 ```bash
-curl -sI https://security.zephryx.in/ | grep -i content-security-policy   # nonce, no unsafe-inline in script-src
+curl -sI https://services.zephryx.in/ | grep -i content-security-policy   # nonce, no unsafe-inline in script-src
 ```
 
 then open the site with the browser console open and confirm there is no
@@ -141,14 +144,14 @@ finds it, pages fall back to the `_headers` policy unchanged.
 ## 5. Verifying
 
 ```bash
-curl -I https://security.zephryx.in/                        # 200, security headers present
-curl -I https://security.zephryx.in/nope/                   # 404 from out/404.html
-curl -X GET https://security.zephryx.in/api/quote           # 405
-curl -X POST https://security.zephryx.in/api/quote \
+curl -I https://services.zephryx.in/                        # 200, security headers present
+curl -I https://services.zephryx.in/nope/                   # 404 from out/404.html
+curl -X GET https://services.zephryx.in/api/quote           # 405
+curl -X POST https://services.zephryx.in/api/quote \
   -H 'content-type: application/json' -d '{}'                # 403 (open) / 503 (paused)
-curl -X POST https://security.zephryx.in/api/waitlist \
+curl -X POST https://services.zephryx.in/api/waitlist \
   -H 'content-type: application/json' -d '{}'                # 403 (paused) / 503 (open)
-curl -I https://security.zephryx.in/services/cloud-security-assessment/   # 301 -> /services/
+curl -I https://services.zephryx.in/services/cloud-security-assessment/   # 301 -> /services/
 ```
 
 The last one returning 403 is the point: the endpoint only accepts

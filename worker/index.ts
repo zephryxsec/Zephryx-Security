@@ -1,5 +1,5 @@
 /**
- * security.zephryx.in — Cloudflare Worker entrypoint.
+ * services.zephryx.in — Cloudflare Worker entrypoint.
  *
  * The site is a static Next.js export (`next build` -> ./out) served by Workers
  * Static Assets. This script handles what static assets can't: the
@@ -128,9 +128,24 @@ const choice = (v: unknown, options: readonly Option[]): string => {
 const labelOf = (options: readonly Option[], id: string): string =>
   options.find((o) => o.id === id)?.label ?? '(not given)';
 
+/**
+ * The site used to answer on security.zephryx.in. That name read as the
+ * vulnerability-disclosure site, so it moved. Anything still arriving on it is
+ * sent to the same path on the new host. 308 rather than 301 for non-GET so a
+ * stray POST is not silently downgraded (it will then fail the origin check,
+ * which is the right outcome — nothing should still be posting here).
+ */
+const LEGACY_HOST = 'security.zephryx.in';
+const CANONICAL_ORIGIN = 'https://services.zephryx.in';
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+
+    if (url.hostname === LEGACY_HOST) {
+      const safe = request.method === 'GET' || request.method === 'HEAD';
+      return Response.redirect(CANONICAL_ORIGIN + url.pathname + url.search, safe ? 301 : 308);
+    }
 
     if (url.pathname === '/api/quote' || url.pathname === '/api/quote/') {
       if (request.method !== 'POST') return json({ ok: false, error: 'Method not allowed.' }, 405);
@@ -593,7 +608,7 @@ function renderEmail(v: {
   <body style="margin:0;background:#06070a;font-family:ui-monospace,Menlo,monospace;color:#e8ebef;padding:24px">
     <table role="presentation" style="max-width:560px;margin:0 auto;border:1px solid #1c2230;background:#0a0c11">
       <tr><td style="border-bottom:1px solid #1c2230;padding:14px 20px;color:#ff2d4b;font-weight:bold">
-        security.zephryx.in — scoping request
+        services.zephryx.in — scoping request
       </td></tr>
       <tr><td style="padding:20px">
         ${row('name', v.name)}

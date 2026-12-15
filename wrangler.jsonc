@@ -18,6 +18,13 @@
   // re-declaring an already-attached domain is a no-op.
   "routes": [
     {
+      "pattern": "services.zephryx.in",
+      "custom_domain": true
+    },
+    // Legacy hostname, kept attached only so the Worker can 301 it to the
+    // new one (LEGACY_HOST in worker/index.ts). Do not remove while old links
+    // exist. Its mail (hello@security.zephryx.in) is a separate Proton setup.
+    {
       "pattern": "security.zephryx.in",
       "custom_domain": true
     }
@@ -28,7 +35,7 @@
   // gets silently undone by the next push. Stated here so config and
   // dashboard agree and stay agreeing.
   //
-  // workers_dev off: this site answers on security.zephryx.in and nowhere else. A
+  // workers_dev off: this site answers on services.zephryx.in and nowhere else. A
   // second hostname serving identical content is duplicate content.
   //
   // preview_urls on: this is what puts the per-commit and per-branch preview

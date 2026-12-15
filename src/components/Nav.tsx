@@ -32,7 +32,7 @@ function NavLink({
         tabIndex={tabIndex}
       >
         {children}
-        <span className="sr-only"> — leaves security.zephryx.in, opens in a new tab</span>
+        <span className="sr-only"> — leaves services.zephryx.in, opens in a new tab</span>
       </a>
     );
   }
