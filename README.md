@@ -1,6 +1,6 @@
 # zephryx-security
 
-The site behind [security.zephryx.in](https://security.zephryx.in) — Zephryx
+The site behind [services.zephryx.in](https://services.zephryx.in) — Zephryx
 Security, penetration testing and offensive security services for startups
 and growing businesses.
 

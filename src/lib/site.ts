@@ -9,8 +9,8 @@ export const SITE = {
   short: 'Security',
   parentName: 'Zephryx',
   parentUrl: 'https://zephryx.in',
-  domain: 'security.zephryx.in',
-  url: 'https://security.zephryx.in',
+  domain: 'services.zephryx.in',
+  url: 'https://services.zephryx.in',
   tagline: 'Penetration testing for startups and growing businesses, run by the person who does the work.',
   description:
     'Zephryx Security is boutique offensive security — web and API, external network, Active Directory and detection-review testing for startups and growing businesses in India, with the scope and price agreed before work starts. No bench of juniors, no scanner-and-forward: every engagement is tested, reported and retested by the same person you scoped it with.',
