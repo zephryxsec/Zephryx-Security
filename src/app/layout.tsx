@@ -54,8 +54,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    site: '@iamzephryx',
-    creator: '@iamzephryx',
+    site: '@zephryxsec',
+    creator: '@zephryxsec',
     title: `${SITE.name} — Penetration Testing for Startups & Businesses`,
     description: SITE.description,
   },
