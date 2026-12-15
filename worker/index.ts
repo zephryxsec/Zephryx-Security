@@ -11,6 +11,11 @@
  * through to env.ASSETS.fetch(), which serves the static build (including
  * out/404.html for unmatched routes, and out/_headers).
  *
+ * Pages (anything the assets binding serves) pass through serveAsset() below,
+ * which does two things per response: it gives each HTML page its own script
+ * nonce in the CSP (replacing 'unsafe-inline'), and it counts the page view
+ * without cookies or an IP address.
+ *
  * Which of the two endpoints is live follows ENGAGEMENT.accepting in
  * src/lib/site.ts (read at bundle time): open -> /api/quote accepts and
  * /api/waitlist refuses; paused -> the reverse.
@@ -158,9 +163,111 @@ export default {
       return Response.redirect(new URL(REMOVED_SERVICE_REDIRECTS[removed[1]], url).toString(), 301);
     }
 
-    return env.ASSETS.fetch(request);
+    return serveAsset(request, env, url);
   },
 };
+
+/* --------------------------------------------------------- assets: CSP nonce */
+
+/**
+ * The script-src that public/_headers ships. The Worker swaps it for a
+ * per-response nonce on HTML. If _headers is edited so this exact text is no
+ * longer there, the response is passed through untouched (the old policy
+ * still applies), never half-rewritten.
+ */
+const STATIC_SCRIPT_SRC = "script-src 'self' 'unsafe-inline'";
+
+/** A path that is a page (no file extension), as opposed to a hashed asset. */
+const isPagePath = (pathname: string): boolean =>
+  !pathname.startsWith('/_next/') && !/\.[a-z0-9]{2,5}$/i.test(pathname);
+
+function newNonce(): string {
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  let bin = '';
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin);
+}
+
+/**
+ * Serves an asset. HTML gets a fresh nonce on every inline <script> and in the
+ * CSP header, so the policy needs no 'unsafe-inline'. Cloudflare's own injected
+ * script (bot detection) is given the same nonce by Cloudflare, which reads it
+ * from this header.
+ *
+ * A nonce only matches the body it was issued with, so a page must never be
+ * revalidated into a 304 (the browser would keep the old body under the new
+ * header). Conditional headers are therefore dropped on the way in, and the
+ * validators on the way out.
+ */
+async function serveAsset(request: Request, env: Env, url: URL): Promise<Response> {
+  let upstream = request;
+  if (isPagePath(url.pathname) && (request.headers.has('if-none-match') || request.headers.has('if-modified-since'))) {
+    const h = new Headers(request.headers);
+    h.delete('if-none-match');
+    h.delete('if-modified-since');
+    upstream = new Request(request, { headers: h });
+  }
+
+  const res = await env.ASSETS.fetch(upstream);
+  recordPageView(request, res, url);
+
+  const csp = res.headers.get('content-security-policy');
+  const isHtml = (res.headers.get('content-type') ?? '').includes('text/html');
+  if (!isHtml || !csp || !csp.includes(STATIC_SCRIPT_SRC) || res.headers.has('content-encoding')) return res;
+
+  const nonce = newNonce();
+  const headers = new Headers(res.headers);
+  headers.set('content-security-policy', csp.replace(STATIC_SCRIPT_SRC, `script-src 'self' 'nonce-${nonce}'`));
+  headers.delete('etag');
+  headers.delete('last-modified');
+  headers.set('cache-control', 'private, no-cache');
+
+  if (request.method === 'HEAD') {
+    return new Response(null, { status: res.status, statusText: res.statusText, headers });
+  }
+
+  const html = (await res.text()).replace(/<script(?=[\s>])(?![^>]*\snonce=)/gi, `<script nonce="${nonce}"`);
+  headers.delete('content-length');
+  return new Response(html, { status: res.status, statusText: res.statusText, headers });
+}
+
+/* ------------------------------------------------------------- page views */
+
+const BOT_UA_RE = /bot|crawl|spider|slurp|preview|monitor|uptime|lighthouse|headless/i;
+
+/**
+ * Counts a page view as one structured log line (Workers Logs). No cookie, no
+ * identifier, and no IP address or user agent is written: only the page, the
+ * referring site's hostname and the country Cloudflare already derived. Skipped
+ * when the browser sends Do Not Track or Global Privacy Control, for prefetches,
+ * and for obvious bots. Read it in the dashboard under the Worker's
+ * Observability tab, filtering on evt = "pv".
+ *
+ * Client-side navigations fetch the next page's RSC payload (.../index.txt with
+ * an RSC header) rather than its HTML, so those count as the page they show.
+ */
+function recordPageView(request: Request, res: Response, url: URL): void {
+  if (request.method !== 'GET' || res.status !== 200) return;
+  const h = request.headers;
+  if (h.get('sec-gpc') === '1' || h.get('dnt') === '1') return;
+  if (BOT_UA_RE.test(h.get('user-agent') ?? '')) return;
+  if (h.get('next-router-prefetch') || (h.get('sec-purpose') ?? h.get('purpose') ?? '').includes('prefetch')) return;
+
+  const isHtml = (res.headers.get('content-type') ?? '').includes('text/html');
+  const isRsc = h.get('rsc') === '1' && url.pathname.endsWith('/index.txt');
+  if (!isHtml && !isRsc) return;
+  if (isHtml && h.get('sec-fetch-dest') && h.get('sec-fetch-dest') !== 'document') return;
+
+  let ref = '';
+  try {
+    const refHost = new URL(h.get('referer') ?? '').host;
+    ref = refHost === url.host ? 'internal' : refHost;
+  } catch {
+    /* no referrer */
+  }
+  const country = (request as Request & { cf?: { country?: string } }).cf?.country ?? '';
+  console.log({ evt: 'pv', path: isRsc ? url.pathname.replace(/index\.txt$/, '') : url.pathname, ref, country });
+}
 
 /* ------------------------------------------------------------- shared guards */
 
