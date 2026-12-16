@@ -128,21 +128,21 @@ export const PUBLIC_WORK = [
     label: 'writeups.zephryx.in/writeups',
     title: 'Writeups',
     blurb:
-      'Attack-path research, dead ends included — the same reasoning that goes into a client engagement.',
+      'Step-by-step research on how attacks work, dead ends included — the same reasoning that goes into a client engagement.',
   },
   {
     href: 'https://zephryx.in/arsenal/',
     label: 'zephryx.in/arsenal',
     title: 'Tooling',
     blurb:
-      'Open-source recon and detection-engineering tools, including SigmaWarden, the Sigma-rule linter used to validate the rules delivered on Detection review engagements.',
+      'Free open-source tools, including SigmaWarden, which checks the alert rules (Sigma) delivered on Detection review engagements.',
   },
   {
     href: 'https://writeups.zephryx.in/detections/',
     label: 'writeups.zephryx.in/detections',
     title: 'Detections',
     blurb:
-      'Published Sigma rules mapped to MITRE ATT&CK — the format every Detection review deliverable follows.',
+      'Published alert rules (Sigma) mapped to MITRE ATT&CK — the format every Detection review deliverable follows.',
   },
 ] as const;
 
@@ -364,12 +364,12 @@ export const SERVICES: Service[] = [
     title: 'Web and API assessment',
     short: 'Web & API',
     formLabel: 'Web application or API',
-    tagline: 'Manual testing of the application, and the APIs behind it, that your customers actually use.',
+    tagline: 'Hands-on testing of the app, and the APIs behind it, that your customers actually use.',
     scopeLine: 'Scopes sized by screens, endpoints, and user roles',
     summary:
-      'Manual testing of login, access control, business logic, and input handling in your web application and its APIs. Automated scanners often miss flaws in business logic, so this part is done by hand.',
+      'I test your web app and its APIs by hand: how login works, who can see or change whose data, business rules like pricing and checkout, and what happens when someone sends input the app did not expect. Automated scanners often miss flaws in business rules, so this part is done manually.',
     description:
-      'Broken object-level authorization — one user’s ID swapped for another’s in a request that still returns 200 — is a common API finding, and it is invisible if you only click through the UI, so the API is tested directly: every endpoint, every role, every object reference.',
+      'A common API flaw: change one user’s ID to another’s in a request and the server hands back that other user’s data. It never shows up if you only click through the screens, so the API is tested directly: every endpoint, every user role, every record reference.',
     idealFor: [
       'SaaS products ahead of a launch, funding round, or enterprise deal',
       'Apps and APIs handling auth, payments, or customer data',
@@ -379,14 +379,14 @@ export const SERVICES: Service[] = [
     inScope: [
       'Authentication, session management & authorization (including role/tenant isolation)',
       'Business logic abuse (pricing, checkout, invite/referral flows, rate limits)',
-      'Injection classes: SQLi, SSTI, command injection, XXE',
+      'Injection flaws (SQLi, SSTI, command injection, XXE)',
       'XSS, CSRF, SSRF, and insecure deserialization',
-      'File upload, IDOR, and mass-assignment issues',
+      'File upload, IDOR (reading other users’ data by changing an ID), and mass-assignment issues',
       'Broken object & function-level authorization (BOLA/BFLA) in REST and GraphQL APIs',
-      'Token handling (JWT misconfiguration, key confusion, replay)',
+      'Login token handling (JWT misconfiguration, key confusion, replay)',
     ],
     deliverables: [
-      'Every finding with its CVSS v3.1 score and severity, the evidence, the steps to reproduce it, and a specific fix',
+      'Every finding with its CVSS v3.1 severity score, the evidence, the steps to reproduce it, and a specific fix',
       'A detection note per finding: what your logs would show, and what alert would catch it',
       ...REPORT_ITEMS,
     ],
@@ -396,26 +396,26 @@ export const SERVICES: Service[] = [
     title: 'External network and attack surface',
     short: 'Network',
     formLabel: 'External network',
-    tagline: 'What an outsider can find and use, tested the way an intruder would.',
+    tagline: 'What an outsider on the internet can find and use against you, tested the way an intruder would.',
     scopeLine: 'Up to 25 public hosts',
     summary:
-      'What an outsider can find and use: exposed services, forgotten hosts, weak configurations, and known vulnerabilities that are actually reachable. Exploitation happens only if you allow it.',
+      'Everything of yours that is reachable from the internet: exposed services, forgotten servers, weak settings, and known security holes an attacker could actually get to. I only try to exploit them if you allow it.',
     description:
-      'A scanner reports what is listening; this engagement works out which of it matters.',
+      'A scanner lists what is open; this engagement works out which of it actually matters.',
     idealFor: [
       'Companies with their own internet-facing servers, VPN endpoints, or on-prem infrastructure',
       'Anyone who has never had their public attack surface checked from the outside',
       'Businesses about to take over another company’s infrastructure',
     ],
     inScope: [
-      'External attack surface enumeration, including forgotten hosts',
+      'Mapping everything of yours exposed to the internet (your attack surface), including forgotten servers',
       'Exposed services found and validated',
       'Credential exposure, weak services, and default configurations',
       'Known vulnerabilities that are actually reachable',
       'Exploitation, only if you allow it',
     ],
     deliverables: [
-      'Every finding with its CVSS v3.1 score and severity, the evidence, the steps to reproduce it, and a specific fix',
+      'Every finding with its CVSS v3.1 severity score, the evidence, the steps to reproduce it, and a specific fix',
       'A detection note per finding: what your logs would show, and what alert would catch it',
       ...REPORT_ITEMS,
     ],
@@ -425,28 +425,28 @@ export const SERVICES: Service[] = [
     title: 'Active Directory assessment',
     short: 'Active Directory',
     formLabel: 'Active Directory',
-    tagline: 'The attack paths that turn one stolen account into domain admin.',
+    tagline: 'How one stolen employee account can turn into full control of your Windows network.',
     scopeLine: 'One domain, up to 50 hosts',
     summary:
-      'An assumed-breach test of your Windows domain, starting from an ordinary user account. I check Kerberos abuse, risky permissions, delegation, and certificate services, and show how far a single stolen account could go.',
+      'A test of your Windows company network (Active Directory, the system that holds every staff login and permission), starting from an ordinary employee account as if it had already been stolen. I check the usual ways attackers climb from there to admin: password-ticket abuse, over-generous permissions, and weak certificate settings, and show how far one account could go.',
     description:
-      'A misconfigured ACL three hops from a help-desk account or unconstrained delegation left on from a migration years ago will not show up in a vulnerability scan, and it is how domains actually fall. Access runs through a VPN or a jump host that you provide.',
+      'A permissions mistake three steps away from a help-desk account, or a setting left switched on since a migration years ago, will not show up in a vulnerability scan, and it is how company networks actually get taken over. Access runs through a VPN or a jump host (a server you set up for me to connect through).',
     idealFor: [
       'Any business running Windows AD for identity — most mid-size companies do',
       'Post-acquisition environments where two domains were merged in a hurry',
       'Teams who’ve had a pentest before but it never actually touched AD',
     ],
     inScope: [
-      'Kerberoasting & AS-REP roasting',
-      'ACL and delegation abuse (constrained, unconstrained, RBCD)',
+      'Kerberoasting & AS-REP roasting (offline password cracking against Windows login tickets)',
+      'Permission and delegation abuse (ACLs; constrained, unconstrained, RBCD)',
       'Certificate services misconfiguration',
-      'Credential relay and pass-the-hash paths',
-      'GPO misconfiguration',
-      'Domain admin path mapping from a standard user foothold',
+      'Stolen-credential reuse (credential relay, pass-the-hash)',
+      'Group Policy (GPO) misconfiguration',
+      'Mapping the path to domain admin (full control) from a standard user account',
     ],
     deliverables: [
       'An attack-path map, not just a findings list — see which fix collapses which path',
-      'Every finding with its CVSS v3.1 score and severity, the evidence, the steps to reproduce it, and a specific fix',
+      'Every finding with its CVSS v3.1 severity score, the evidence, the steps to reproduce it, and a specific fix',
       'A detection note per finding: what your logs would show, and what alert would catch it',
       ...REPORT_ITEMS,
     ],
@@ -456,12 +456,12 @@ export const SERVICES: Service[] = [
     title: 'Detection review',
     short: 'Detection review',
     formLabel: 'Detection review',
-    tagline: 'Which attacker techniques your logs and alerts catch, and Sigma rules for the ones they miss.',
+    tagline: 'Which attacker techniques your logs and alerts catch, and ready-to-use alert rules for the ones they miss.',
     scopeLine: 'Scoped to your logging setup',
     summary:
-      'I run attacker techniques in your environment and check which ones your logs and alerts catch. You receive a coverage map against MITRE ATT&CK and Sigma rules for the gaps.',
+      'I carry out real attacker techniques in your environment, then check which ones your logs and alerts noticed. You get a map of what was caught and what was missed, measured against MITRE ATT&CK (the standard catalogue of attacker techniques), plus ready-to-use alert rules (Sigma) for the gaps.',
     description:
-      'This is the same detection-engineering work published openly on zephryx.in, applied to your environment instead of a lab.',
+      'This is the same detection work published openly on zephryx.in, applied to your environment instead of a lab.',
     idealFor: [
       'Teams with a SOC or SIEM who want detections, not just findings',
       'Companies that have already run a standard pentest and want the other half',
@@ -471,12 +471,12 @@ export const SERVICES: Service[] = [
       'Attacker techniques run in your environment, agreed in advance',
       'MITRE ATT&CK mapping for every technique executed',
       'A coverage map of what your logs and alerts caught',
-      'Sigma rules for the gaps',
+      'Sigma rules (portable alert rules) for the gaps',
       'Log-source coverage gap analysis',
     ],
     deliverables: [
       'Attack narrative mapped to ATT&CK, technique by technique',
-      'A coverage map against MITRE ATT&CK, and Sigma rules for the gaps',
+      'A coverage map against MITRE ATT&CK, and Sigma alert rules for the gaps',
       ...REPORT_ITEMS,
     ],
   },

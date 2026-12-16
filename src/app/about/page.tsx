@@ -7,7 +7,7 @@ import { buildMetadata } from '@/lib/metadata';
 export const metadata: Metadata = buildMetadata({
   title: 'About',
   description:
-    'Zephryx Security is run by the ethical hacker and penetration tester behind zephryx.in — public writeups, open-source tooling and detection rules as proof of work before you ever get on a call.',
+    'Zephryx Security is run by the ethical hacker and penetration tester behind zephryx.in — public writeups, free tools and alert rules as proof of work before you ever get on a call.',
   path: '/about/',
 });
 
@@ -33,16 +33,17 @@ export default function About() {
             >
               zephryx.in
             </a>{' '}
-            — an ethical hacker and penetration tester who spends the week breaking into
-            networks and applications, and the rest of it publishing exactly how: attack-path
-            writeups, open-source recon and enumeration tooling, and the Sigma detection rules
-            that come out of the research.
+            — an ethical hacker and penetration tester. In plain terms: companies hire me to break
+            into their systems, with written permission, so the weak spots get found and fixed
+            before a real attacker finds them. Outside client work I publish how it is done:
+            step-by-step writeups, free open-source tools, and the alert rules (Sigma) that come
+            out of the research.
           </p>
           <p>
             That public work is the point. Most firms ask you to trust a sales page and a logo
-            wall. Here, the actual methodology — how an Active Directory domain gets chained from
-            a single foothold to domain admin, how a Sigma rule gets validated before it ships —
-            is published and reviewable before you ever get on a scoping call.
+            wall. Here, the actual method — how one stolen staff account in a Windows network gets
+            chained up to full admin control, how an alert rule is tested before it ships — is
+            published and reviewable before you ever get on a scoping call.
           </p>
           <p>
             There is no bench of junior analysts. The person who scopes the engagement on the
