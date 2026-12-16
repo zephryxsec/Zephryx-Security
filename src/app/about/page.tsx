@@ -7,7 +7,7 @@ import { buildMetadata } from '@/lib/metadata';
 export const metadata: Metadata = buildMetadata({
   title: 'About',
   description:
-    'Zephryx Security is run by the penetration tester and security researcher behind zephryx.in — public writeups, open-source tooling and detection rules as proof of work before you ever get on a call.',
+    'Zephryx Security is run by the ethical hacker and penetration tester behind zephryx.in — public writeups, open-source tooling and detection rules as proof of work before you ever get on a call.',
   path: '/about/',
 });
 
@@ -33,7 +33,7 @@ export default function About() {
             >
               zephryx.in
             </a>{' '}
-            — a penetration tester and security researcher who spends the week breaking into
+            — an ethical hacker and penetration tester who spends the week breaking into
             networks and applications, and the rest of it publishing exactly how: attack-path
             writeups, open-source recon and enumeration tooling, and the Sigma detection rules
             that come out of the research.
