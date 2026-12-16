@@ -89,8 +89,9 @@ export default function Home() {
 
           <Reveal delay={140}>
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-ink-dim">
-              I test web applications, APIs, external networks, and Active Directory for startups and
-              growing businesses in India. You agree the scope and the price before any work starts,
+              I'm an ethical hacker: I attack your web app, APIs, external network or Active Directory
+              the way a real intruder would, with your written permission, and show you what to fix
+              before someone else finds it. You agree the scope and the price before any work starts,
               and you get a report that both your engineers and your leadership can read.
             </p>
           </Reveal>
