@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter, JetBrains_Mono } from 'next/font/google';
-import { GITHUB_URL, SERVICES, SITE } from '@/lib/site';
+import { SERVICES, SITE, SOCIALS } from '@/lib/site';
 import { clampDescription } from '@/lib/metadata';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
@@ -20,7 +20,7 @@ const orgLd = {
   description: SITE.description,
   areaServed: 'India',
   parentOrganization: { '@type': 'Organization', name: SITE.parentName, url: SITE.parentUrl },
-  sameAs: [SITE.parentUrl, GITHUB_URL],
+  sameAs: [SITE.parentUrl, ...SOCIALS.filter((s) => s.id !== 'all').map((s) => s.href)],
   serviceType: SERVICES.map((s) => s.title),
 };
 

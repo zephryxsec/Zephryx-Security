@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { DISCLOSURE, ENGAGEMENT, LEGAL, MAILBOX, MODE, NAV, NETWORK, SITE } from '@/lib/site';
+import { DISCLOSURE, ENGAGEMENT, LEGAL, MAILBOX, MODE, NAV, NETWORK, SITE, SOCIALS } from '@/lib/site';
 import ZephryxMark from '@/components/ZephryxMark';
 
 export default function Footer() {
@@ -8,7 +8,7 @@ export default function Footer() {
   return (
     <footer className="relative z-10 mt-32 border-t border-line/70 bg-abyss/60 backdrop-blur-sm">
       <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-[1.3fr_0.8fr_0.9fr_0.9fr]">
           <div>
             <div className="flex items-center gap-2.5">
               <ZephryxMark size={28} />
@@ -93,6 +93,25 @@ export default function Footer() {
                       </span>
                     </span>
                     <span className="mt-0.5 block text-[11px] text-ink-faint">{site.blurb}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="Verify the work">
+            <h3 className="mb-4 font-mono text-[11px] tracking-[0.3em] text-ink-faint">VERIFY THE WORK</h3>
+            <ul className="space-y-3.5">
+              {SOCIALS.map((s) => (
+                <li key={s.id}>
+                  <a href={s.href} target="_blank" rel="noopener noreferrer" className="group block">
+                    <span className="flex items-center gap-1.5 font-mono text-sm text-ink-dim transition-colors group-hover:text-red-blood">
+                      {s.label}
+                      <span className="text-[10px] text-ink-faint" aria-hidden>
+                        ↗
+                      </span>
+                    </span>
+                    <span className="mt-0.5 block text-[11px] text-ink-faint">{s.handle}</span>
                   </a>
                 </li>
               ))}
