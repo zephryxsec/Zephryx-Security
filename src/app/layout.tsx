@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter, JetBrains_Mono } from 'next/font/google';
 import { GITHUB_URL, SERVICES, SITE } from '@/lib/site';
+import { clampDescription } from '@/lib/metadata';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import Backdrop from '@/components/Backdrop';
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
     default: `${SITE.name} — Penetration Testing for Startups & Businesses`,
     template: `%s — ${SITE.name}`,
   },
-  description: SITE.description,
+  description: clampDescription(SITE.description),
   applicationName: SITE.name,
   keywords: [
     'penetration testing for startups',
@@ -52,14 +53,14 @@ export const metadata: Metadata = {
     url: SITE.url,
     siteName: SITE.name,
     title: `${SITE.name} — Penetration Testing for Startups & Businesses`,
-    description: SITE.description,
+    description: clampDescription(SITE.description),
   },
   twitter: {
     card: 'summary_large_image',
     site: '@zephryxsec',
     creator: '@zephryxsec',
     title: `${SITE.name} — Penetration Testing for Startups & Businesses`,
-    description: SITE.description,
+    description: clampDescription(SITE.description),
   },
   robots: {
     index: true,
