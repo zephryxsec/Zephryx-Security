@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Cta from '@/components/Cta';
-import { MAILBOX, PUBLIC_WORK, SITE } from '@/lib/site';
+import { MAILBOX, PUBLIC_WORK, SITE, SOCIALS } from '@/lib/site';
 import Reveal from '@/components/Reveal';
 import { buildMetadata } from '@/lib/metadata';
 
@@ -76,6 +76,32 @@ export default function About() {
                 <span className="mt-4 block break-words font-mono text-[11px] text-red-blood">
                   {item.label} <span aria-hidden>↗</span>
                 </span>
+              </a>
+            ))}
+          </div>
+        </section>
+      </Reveal>
+
+      <Reveal>
+        <section className="mt-16">
+          <h2 className="font-mono text-2xl font-bold tracking-tight text-ink">Verify the work</h2>
+          <p className="mt-3 text-sm leading-relaxed text-ink-dim">
+            No client logos here, on purpose. These are the profiles where the research, tooling and
+            detection rules can be checked.
+          </p>
+          <div className="mt-6 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+            {SOCIALS.map((s) => (
+              <a
+                key={s.id}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group bg-surface p-5 transition-colors duration-300 hover:bg-elevated"
+              >
+                <h3 className="font-mono text-[15px] font-semibold text-ink">
+                  {s.label} <span aria-hidden>↗</span>
+                </h3>
+                <span className="mt-2 block break-words font-mono text-[11px] text-red-blood">{s.handle}</span>
               </a>
             ))}
           </div>

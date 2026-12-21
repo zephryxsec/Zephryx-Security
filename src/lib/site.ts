@@ -116,6 +116,19 @@ export const NETWORK = [
 ] as const;
 
 /**
+ * Profiles shown as "verify the work". Deliberately short: the business
+ * handles plus the personal profiles that hold verifiable work. The full
+ * personal list lives on zephryx.in/handshake and is linked, not copied.
+ * Instagram is the business account (`@zephryx.security`), not the personal one.
+ */
+export const SOCIALS = [
+  { id: 'linkedin', label: 'LinkedIn', handle: '/in/zephryx', href: 'https://www.linkedin.com/in/zephryx/' },
+  { id: 'github', label: 'GitHub', handle: '@zephryxsec', href: GITHUB_URL },
+  { id: 'instagram', label: 'Instagram', handle: '@zephryx.security', href: 'https://www.instagram.com/zephryx.security' },
+  { id: 'all', label: 'All profiles', handle: 'zephryx.in/handshake', href: 'https://zephryx.in/handshake/' },
+] as const;
+
+/**
  * The public work this site points at as evidence.
  *
  * This is the credibility story: verifiable rather than asserted. Each entry
