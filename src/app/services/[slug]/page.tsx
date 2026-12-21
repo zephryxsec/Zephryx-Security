@@ -42,7 +42,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         >
           ← all services
         </Link>
-        <p className="font-mono text-[11px] tracking-[0.3em] text-red-blood/70">
+        <p className="font-mono text-[11px] tracking-[0.3em] text-red-blood">
           SERVICE {String(idx + 1).padStart(2, '0')} / {SERVICES.length}
         </p>
         <h1 className="mt-3 font-mono text-3xl font-bold tracking-tight text-ink sm:text-4xl">
@@ -61,7 +61,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <div className="mt-12 grid gap-px border border-line bg-line sm:grid-cols-2">
         <Reveal>
           <div className="h-full bg-surface p-6">
-            <h2 className="font-mono text-[11px] tracking-[0.3em] text-red-blood/70">IDEAL FOR</h2>
+            <h2 className="font-mono text-[11px] tracking-[0.3em] text-red-blood">IDEAL FOR</h2>
             <ul className="mt-4 space-y-2.5">
               {service.idealFor.map((item) => (
                 <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-ink-dim">
@@ -74,7 +74,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </Reveal>
         <Reveal delay={60}>
           <div className="h-full bg-surface p-6">
-            <h2 className="font-mono text-[11px] tracking-[0.3em] text-red-blood/70">DELIVERABLES</h2>
+            <h2 className="font-mono text-[11px] tracking-[0.3em] text-red-blood">DELIVERABLES</h2>
             <ul className="mt-4 space-y-2.5">
               {service.deliverables.map((item) => (
                 <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-ink-dim">
@@ -89,7 +89,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
       <Reveal>
         <section className="mt-10">
-          <h2 className="font-mono text-[11px] tracking-[0.3em] text-red-blood/70">IN SCOPE</h2>
+          <h2 className="font-mono text-[11px] tracking-[0.3em] text-red-blood">IN SCOPE</h2>
           <ul className="mt-5 grid gap-3 sm:grid-cols-2">
             {service.inScope.map((item) => (
               <li
@@ -105,7 +105,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
       <Reveal>
         <section className="mt-10">
-          <h2 className="font-mono text-[11px] tracking-[0.3em] text-red-blood/70">SCOPE AND PRICE</h2>
+          <h2 className="font-mono text-[11px] tracking-[0.3em] text-red-blood">SCOPE AND PRICE</h2>
           <div className="mt-5 grid gap-px border border-line bg-line">
             {plansFor(service.id).map((plan) => (
               <div
@@ -140,7 +140,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       </Reveal>
 
       <p className="mt-10 font-mono text-[12px] text-ink-faint">
-        <Link href="/services/" className="text-red-blood/80 hover:text-red-blood">
+        <Link href="/services/" className="text-red-blood hover:text-red-blood">
           ← all services
         </Link>
       </p>
