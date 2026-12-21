@@ -483,7 +483,7 @@ function Honeypot({ inputRef }: { inputRef: React.Ref<HTMLInputElement> }) {
 
 function PrivacyLink() {
   return (
-    <Link href="/privacy/" className="text-red-blood underline-offset-2 hover:underline">
+    <Link href="/privacy/" className="text-red-blood underline underline-offset-2 hover:no-underline">
       privacy notice
     </Link>
   );
