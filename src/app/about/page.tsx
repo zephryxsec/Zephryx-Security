@@ -15,7 +15,7 @@ export default function About() {
   return (
     <div className="mx-auto max-w-3xl px-5 pt-32 pb-16 sm:px-8">
       <Reveal>
-        <p className="font-mono text-[11px] tracking-[0.3em] text-red-blood/70">ABOUT</p>
+        <p className="font-mono text-[11px] tracking-[0.3em] text-red-blood">ABOUT</p>
         <h1 className="mt-3 font-mono text-4xl font-bold tracking-tight text-ink sm:text-5xl">
           Who does the testing
         </h1>
@@ -73,7 +73,7 @@ export default function About() {
                     hostname longer than the card silently overflows it and
                     pushes the page into horizontal scroll. These labels grew
                     when the research moved to its own domain. */}
-                <span className="mt-4 block break-words font-mono text-[11px] text-red-blood/80">
+                <span className="mt-4 block break-words font-mono text-[11px] text-red-blood">
                   {item.label} <span aria-hidden>↗</span>
                 </span>
               </a>

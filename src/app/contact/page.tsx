@@ -34,7 +34,7 @@ export default function Contact() {
     <div className="mx-auto grid max-w-6xl gap-14 px-5 pt-32 pb-16 sm:px-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-16">
       <div>
         <Reveal>
-          <p className="font-mono text-[11px] tracking-[0.3em] text-red-blood/70">CONTACT</p>
+          <p className="font-mono text-[11px] tracking-[0.3em] text-red-blood">CONTACT</p>
           <h1 className="mt-3 font-mono text-4xl font-bold tracking-tight text-ink sm:text-5xl">
             {MODE.contactTitle}
           </h1>

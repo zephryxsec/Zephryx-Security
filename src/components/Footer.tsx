@@ -23,7 +23,7 @@ export default function Footer() {
                 href={SITE.parentUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-red-blood/80 hover:text-red-blood"
+                className="text-red-blood hover:text-red-blood"
               >
                 {SITE.parentName}
               </a>
@@ -32,7 +32,7 @@ export default function Footer() {
             <p className="mt-3 font-mono text-[11px] leading-relaxed text-ink-faint">
               <a
                 href={`mailto:${MAILBOX.address}`}
-                className="text-red-blood/80 hover:text-red-blood"
+                className="text-red-blood hover:text-red-blood"
               >
                 {MAILBOX.address}
               </a>
@@ -50,7 +50,7 @@ export default function Footer() {
                     className="group flex items-baseline gap-1.5 font-mono text-sm text-ink-dim transition-colors hover:text-red-blood"
                   >
                     {item.label}
-                    <span className="text-[10px] text-ink-faint transition-colors group-hover:text-red-blood/60" aria-hidden>
+                    <span className="text-[10px] text-ink-faint transition-colors group-hover:text-red-blood" aria-hidden>
                       {item.cmd}
                     </span>
                   </Link>

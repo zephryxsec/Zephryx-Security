@@ -13,12 +13,12 @@ export default function NotFound() {
           </span>
         </div>
         <div className="p-7 sm:p-9">
-          <p className="font-mono text-[11px] tracking-[0.3em] text-red-blood/70">HTTP 404</p>
+          <p className="font-mono text-[11px] tracking-[0.3em] text-red-blood">HTTP 404</p>
           <h1 className="mt-3 font-mono text-3xl font-bold tracking-tight text-ink">
             No route to that page
           </h1>
           <p className="mt-4 font-mono text-sm leading-relaxed text-ink-dim">
-            <span className="text-red-blood/70">$</span> the path resolved to nothing.
+            <span className="text-red-blood">$</span> the path resolved to nothing.
           </p>
           <Link
             href="/"

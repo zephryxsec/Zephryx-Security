@@ -167,7 +167,7 @@ export default function Home() {
                   className="group grid gap-x-10 gap-y-4 bg-surface p-6 transition-colors duration-300 hover:bg-elevated md:grid-cols-[1fr_1.7fr_9rem] md:items-start sm:p-7"
                 >
                   <div>
-                    <span className="font-mono text-[10px] tracking-[0.3em] text-red-blood/70">
+                    <span className="font-mono text-[10px] tracking-[0.3em] text-red-blood">
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <h3 className="mt-2 font-mono text-[17px] font-semibold leading-snug text-ink">

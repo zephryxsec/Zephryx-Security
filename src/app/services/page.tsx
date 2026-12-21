@@ -15,7 +15,7 @@ export default function Services() {
   return (
     <div className="mx-auto max-w-6xl px-5 pt-32 pb-16 sm:px-8">
       <Reveal>
-        <p className="font-mono text-[11px] tracking-[0.3em] text-red-blood/70">SERVICES</p>
+        <p className="font-mono text-[11px] tracking-[0.3em] text-red-blood">SERVICES</p>
         <h1 className="mt-3 font-mono text-4xl font-bold tracking-tight text-ink sm:text-5xl">
           Four services, tested properly
         </h1>
@@ -39,7 +39,7 @@ export default function Services() {
             <article className="bg-surface p-7">
               <div className="flex flex-wrap items-baseline justify-between gap-3">
                 <div className="flex items-baseline gap-3">
-                  <span className="font-mono text-[11px] tracking-[0.3em] text-red-blood/70">
+                  <span className="font-mono text-[11px] tracking-[0.3em] text-red-blood">
                     {String(i + 1).padStart(2, '0')}
                   </span>
                   <h2 className="font-mono text-xl font-semibold text-ink">{s.title}</h2>
