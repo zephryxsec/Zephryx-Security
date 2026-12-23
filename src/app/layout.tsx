@@ -43,8 +43,8 @@ export const metadata: Metadata = {
     'active directory security assessment',
     'detection review',
     'boutique penetration testing firm',
-    'ethical hacker India',
-    'penetration tester India',
+    'ethical hacking India',
+    'penetration testing services India',
     'Zephryx Security',
   ],
   openGraph: {
