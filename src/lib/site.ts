@@ -141,7 +141,7 @@ export const PUBLIC_WORK = [
     label: 'writeups.zephryx.in/writeups',
     title: 'Writeups',
     blurb:
-      'Step-by-step research on how attacks work, dead ends included — the same reasoning that goes into a client engagement.',
+      'Step-by-step research on how attacks work, dead ends included — the same reasoning I bring to a test.',
   },
   {
     href: 'https://zephryx.in/arsenal/',
