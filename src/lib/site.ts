@@ -148,7 +148,7 @@ export const PUBLIC_WORK = [
     label: 'zephryx.in/arsenal',
     title: 'Tooling',
     blurb:
-      'Free open-source tools, including SigmaWarden, which checks the alert rules (Sigma) delivered on Detection review engagements.',
+      'SigmaWarden, a free open-source tool that checks the alert rules (Sigma) delivered on Detection review engagements.',
   },
   {
     href: 'https://writeups.zephryx.in/detections/',
