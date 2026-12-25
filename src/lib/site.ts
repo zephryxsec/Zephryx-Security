@@ -148,7 +148,7 @@ export const PUBLIC_WORK = [
     label: 'zephryx.in/arsenal',
     title: 'Tooling',
     blurb:
-      'SigmaWarden, a free open-source tool that checks the alert rules (Sigma) delivered on Detection review engagements.',
+      'SigmaWarden checks how alert rules (Sigma) are written. KillChainSigma is seven rules for one Active Directory attack chain. Both are free and open source.',
   },
   {
     href: 'https://writeups.zephryx.in/detections/',
@@ -174,7 +174,9 @@ export const NAV = [
   { href: '/services/', label: 'Services', cmd: 'ls', external: false, header: true },
   { href: '/pricing/', label: 'Pricing', cmd: 'quote', external: false, header: true },
   { href: '/process/', label: 'Process', cmd: 'run', external: false, header: true },
+  { href: '/prepare/', label: 'Prepare', cmd: 'check', external: false, header: false },
   { href: '/sample-report/', label: 'Sample report', cmd: 'cat', external: false, header: false },
+  { href: '/sample-detection-review/', label: 'Sample review', cmd: 'cat', external: false, header: false },
   { href: '/about/', label: 'About', cmd: 'whoami', external: false, header: true },
   { href: SITE.parentUrl, label: 'zephryx.in', cmd: 'parent', external: true, header: true },
   { href: '/contact/', label: 'Contact', cmd: 'handshake', external: false, header: false },
@@ -369,6 +371,8 @@ export type Service = {
   idealFor: string[];
   inScope: string[];
   deliverables: string[];
+  /** A worked example of the deliverable, linked from the service's own page. */
+  sample?: { href: string; label: string };
 };
 
 export const SERVICES: Service[] = [
@@ -492,6 +496,7 @@ export const SERVICES: Service[] = [
       'A coverage map against MITRE ATT&CK, and Sigma alert rules for the gaps',
       ...REPORT_ITEMS,
     ],
+    sample: { href: '/sample-detection-review/', label: 'Read a sample detection review' },
   },
 ];
 
