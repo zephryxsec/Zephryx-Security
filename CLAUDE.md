@@ -85,6 +85,10 @@ what only this site has. The parts are in `src/components/Page.tsx`: `Hero`, `Ro
 - **The signal is one channel for each entry in `SERVICES`.** A service page lights
   only its own channel, other pages light all of them, the 404 has only noise. The
   caption is worked out from the same array, so keep it that way.
+- **The home page opens with the site's own job, not the signal** (the owner's call,
+  December 2026: with one big signal on each, the sites looked alike). Here it is an
+  example scope with its price, from `PRICING`. Inner pages keep the signal, small
+  enough that the content under it is in view.
 - It moves for a few seconds and then stops, so it needs no pause button.
 - Noise is grey and only signal is red. Red is for buttons and small accents, not
   whole sections, and the text on a red button is white.

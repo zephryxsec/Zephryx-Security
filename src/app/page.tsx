@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Cta from '@/components/Cta';
-import { End, type Fact, Facts, Hero, List, Row, Steps } from '@/components/Page';
+import { End, type Fact, Facts, List, Row, Steps } from '@/components/Page';
 import ServiceRows, { Price } from '@/components/ServiceRows';
 import { FAQ, GITHUB_URL, MODE, PROCESS, PUBLIC_WORK, RULES, getPlan } from '@/lib/site';
 
@@ -45,21 +45,49 @@ export default function Home() {
 
   return (
     <>
-      <Hero title="Penetration testing with a fixed scope and a fixed price">
-        <p className="pg-lede">
-          I attack your web app, APIs, external network or Active Directory the way a real intruder would, with your
-          written permission, and show you what to fix before someone else finds it.
-        </p>
-        <div className="pg-actions">
-          <Cta />
-          <Link href="/pricing/" className="pg-in">
-            See pricing
-          </Link>
+      <section className="pg-open">
+        <div>
+          <h1>Penetration testing with a fixed scope and a fixed price</h1>
+          <p className="pg-lede">
+            I attack your web app, APIs, external network or Active Directory the way a real intruder would, with your
+            written permission, and show you what to fix before someone else finds it.
+          </p>
+          <div className="pg-actions">
+            <Cta />
+            <Link href="/sample-report/" className="pg-in">
+              See a sample report
+            </Link>
+          </div>
+          <p className="mt-6 max-w-[44ch]">{MODE.heroNote}</p>
         </div>
-        <p className="mt-6 max-w-[44ch]">{MODE.heroNote}</p>
-      </Hero>
 
-      <section id="services">
+        <div>
+          <h2>Web &amp; API assessment, {sheet.name}</h2>
+          <p className="mt-2">An example scope. We agree yours, and its price, before any work starts.</p>
+          <div className="mt-6">
+            <Facts
+              rows={[
+                { label: 'Covers', value: sheet.covers },
+                { label: 'User roles', value: sheet.roles },
+                { label: 'Method', value: 'Manual testing, not a scanner export' },
+                { label: 'Delivery', value: sheet.delivery },
+                { label: 'Includes', value: sheet.includes },
+              ]}
+            />
+          </div>
+          <div className="mt-7 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+            <div>
+              <Price price={sheet.price} />
+              <p className="sv-note">{sheet.note}</p>
+            </div>
+            <Link href="/pricing/" className="pg-in">
+              Compare scopes and prices
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" className="border-b border-line">
         <div className="sv-head">
           <h2>What I test</h2>
           <p>
@@ -72,35 +100,6 @@ export default function Home() {
           reports formatted for regulators right now. If you need one of these, I will say so on the first call.
         </p>
       </section>
-
-      <div className="border-t border-line">
-        <Row
-          title="What a scope looks like"
-          sub="An example. You agree the scope and the price before any work starts."
-        >
-          <h3>Web &amp; API assessment, {sheet.name}</h3>
-          <div className="mt-6">
-            <Facts
-              rows={[
-                { label: 'Covers', value: sheet.covers },
-                { label: 'User roles', value: sheet.roles },
-                { label: 'Method', value: 'Manual testing, not a scanner export' },
-                { label: 'Delivery', value: sheet.delivery },
-                { label: 'Includes', value: sheet.includes },
-              ]}
-            />
-          </div>
-          <div className="mt-7">
-            <Price price={sheet.price} />
-            <p className="sv-note">{sheet.note}</p>
-          </div>
-          <p className="mt-6">
-            <Link href="/pricing/" className="pg-in">
-              Compare scopes and prices
-            </Link>
-          </p>
-        </Row>
-      </div>
 
       <Row
         title="A report you can fix from"
