@@ -18,17 +18,25 @@ export default function Privacy() {
 
       <Row title="In short">
         <p>
-          This site does not use tracking cookies and does not load any third-party script. It
-          counts page views without cookies: for each page opened, it records the page, the
+          This site does not use tracking cookies. It counts page views itself: for each page opened, it records the page, the
           hostname of the site you came from, and your country as worked out by Cloudflare, which
           hosts the site. Those counts do not include your IP address or browser details, and
-          they skip visits from browsers that send Do Not Track or Global Privacy Control. Beyond
-          that, the only thing it collects is what you submit through the form on the{' '}
+          they skip visits from browsers that send Do Not Track or Global Privacy Control. Apart
+          from that and the script described below, the only thing it collects is what you submit through the form on the{' '}
           <Link href="/contact/" className="pg-in">
             contact page
           </Link>
           : a scoping request when new engagements are open, or a waitlist signup when they are
           paused.
+        </p>
+        <p>
+          <strong className="font-semibold text-ink">Cloudflare&apos;s analytics script:</strong>{' '}
+          Cloudflare also adds its own script to these pages, unless your browser blocks it. It
+          measures how fast pages load, and shows me which pages are opened, the page you came
+          from, and your country, browser, operating system and type of device. Cloudflare says
+          the script stores nothing in your browser, and that it receives your IP address with the
+          request but does not keep it. The Do Not Track and Global Privacy Control skip above
+          covers my own count, not this script.
         </p>
       </Row>
 
