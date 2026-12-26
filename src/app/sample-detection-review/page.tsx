@@ -11,7 +11,7 @@ import { getService, MODE } from '@/lib/site';
 export const metadata: Metadata = buildMetadata({
   title: 'Sample detection review',
   description:
-    'Seven real alert rules, replayed on real attack recordings. Three did not do their job. See what was wrong, the proof, the fix, and what is still not tested.',
+    'Seven real alert rules, replayed on real attack recordings. Three were broken. See what was wrong, the proof, the fix, and what the rules still miss.',
   path: '/sample-detection-review/',
 });
 
@@ -21,7 +21,6 @@ const DOT: Record<Result, string> = {
   Caught: 'bg-signal',
   Partly: 'bg-warn',
   Missed: 'bg-red-blood',
-  'Not tested': 'bg-ink-faint',
 };
 
 /** Colour lives in the dot only; the label stays `text-ink` so it reads in both themes. */
@@ -217,8 +216,10 @@ export default function SampleDetectionReview() {
           </ul>
           <p className="mt-6 max-w-2xl text-sm leading-relaxed text-ink-dim">
             You can check this yourself. The recordings are in{' '}
-            <Ext href={LINKS.recordings}>EVTX-ATTACK-SAMPLES</Ext> and open in the Windows Event Viewer.
-            The rules I compared with are in <Ext href={LINKS.sigmahq}>SigmaHQ</Ext>.
+            <Ext href={LINKS.recordings}>EVTX-ATTACK-SAMPLES</Ext> and{' '}
+            <Ext href={LINKS.recordings2}>EVTX-to-MITRE-Attack</Ext>, and open in the Windows Event
+            Viewer. The normal logs are in <Ext href={LINKS.normal}>evtx-baseline</Ext>. The rules I
+            compared with are in <Ext href={LINKS.sigmahq}>SigmaHQ</Ext>.
           </p>
         </Reveal>
       </section>

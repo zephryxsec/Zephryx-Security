@@ -3,42 +3,45 @@
  *
  * Everything here is a result of a real run, not an illustration: seven rules
  * from the public KillChainSigma pack, converted with sigma-cli and replayed
- * on the public EVTX-ATTACK-SAMPLES recordings. If a rule in the pack changes,
- * repeat the run before changing a number or a rule excerpt on this page.
+ * on two public sets of attack recordings. The false-alarm number comes from
+ * evtx-baseline v0.8.2. If a rule in the pack changes, repeat the run before
+ * changing a number or a rule excerpt on this page.
  */
 import { GITHUB_URL } from './site';
 
 export const LINKS = {
   pack: `${GITHUB_URL}/KillChainSigma`,
   recordings: 'https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES',
+  recordings2: 'https://github.com/mdecrevoisier/EVTX-to-MITRE-Attack',
+  normal: 'https://github.com/NextronSystems/evtx-baseline',
   sigmahq: 'https://github.com/SigmaHQ/sigma',
 } as const;
 
 export const TOTALS = [
   { n: '7', label: 'rules checked' },
-  { n: '3', label: 'needed a fix' },
-  { n: '4', label: 'fire on recorded attacks now' },
-  { n: '3', label: 'still not tested' },
+  { n: '3', label: 'were broken, now fixed' },
+  { n: '5', label: 'fire on recorded attacks now' },
+  { n: '2', label: 'still fall short' },
 ] as const;
 
 export const SUMMARY = [
-  'The pack looked finished. Every rule was valid, tagged and described. Three of the seven did not do their job.',
-  'The worst one was the DCSync rule. DCSync is how an attacker copies the password hash of every account in the domain, and the pack called this the one rule to trust. On a recording of the real attack it stayed silent.',
-  'All three are fixed. Four rules now fire on recorded attacks. The other three have not been tested, because I found no recording of those attacks to test them on.',
+  'The pack looked finished. Every rule was tagged and described. Three of the seven were broken.',
+  'The worst one was the DCSync rule. DCSync is how an attacker copies the password hash of every account in the domain, and the pack called this the one rule to trust. On two recordings of the real attack it stayed silent.',
+  'All three are fixed, and five rules now fire on recorded attacks. Two still fall short. The Kerberoasting rule stays quiet when an attacker asks for only a few tickets, and the Golden Ticket rule missed the one recorded attack I tested it on.',
 ] as const;
 
-export type Result = 'Caught' | 'Partly' | 'Missed' | 'Not tested';
+export type Result = 'Caught' | 'Partly' | 'Missed';
 
 export type Row = { technique: string; id: string; before: Result; after: Result; note: string };
 
 export const COVERAGE: Row[] = [
-  { technique: 'Kerberoasting', id: 'T1558.003', before: 'Missed', after: 'Not tested', note: 'The old rule could not be loaded at all. The new one loads, but there was no recording to run it on.' },
-  { technique: 'AS-REP Roasting', id: 'T1558.004', before: 'Not tested', after: 'Not tested', note: 'Loads without errors. No recording to run it on.' },
-  { technique: 'Pass-the-Hash', id: 'T1550.002', before: 'Caught', after: 'Caught', note: 'Noisy: 16 alerts from 9 recordings, and only one of those is labelled pass-the-hash. The rule says so itself.' },
-  { technique: 'Remote service (PsExec style)', id: 'T1021.002', before: 'Missed', after: 'Partly', note: 'Now catches a service that runs a command line. Services with made-up names still get past it.' },
-  { technique: 'WMI execution', id: 'T1047', before: 'Caught', after: 'Caught', note: 'Fired on all three commands in the recorded wmiexec attack.' },
-  { technique: 'DCSync', id: 'T1003.006', before: 'Missed', after: 'Caught', note: '0 of 3 recorded events before the fix, 3 of 3 after.' },
-  { technique: 'Golden Ticket', id: 'T1558.001', before: 'Not tested', after: 'Not tested', note: 'May not work at all. It looks for a kind of event that a forged ticket may never create.' },
+  { technique: 'Kerberoasting', id: 'T1558.003', before: 'Missed', after: 'Partly', note: 'The old rule could not be loaded at all. The new one sees the ticket the attacker asked for, but it waits for eight. The recorded attacker asked for one, so there was no alert.' },
+  { technique: 'AS-REP Roasting', id: 'T1558.004', before: 'Caught', after: 'Caught', note: 'Fired on the recorded attack. This rule needed no change.' },
+  { technique: 'Pass-the-Hash', id: 'T1550.002', before: 'Caught', after: 'Caught', note: 'Noisy: 76 alerts from 21 recordings, and only one of those is labelled pass-the-hash. The rule says so itself.' },
+  { technique: 'Remote service (PsExec style)', id: 'T1021.002', before: 'Missed', after: 'Partly', note: 'Now catches PsExec and SMBexec, plus Impacket’s psexec.py with its default settings, which I could only test on events I made. Other made-up service names still get past it.' },
+  { technique: 'WMI execution', id: 'T1047', before: 'Partly', after: 'Partly', note: 'Fires when Windows logs which program started the command. One recorded wmiexec attack has no such field, and the rule misses it. I have not changed this rule.' },
+  { technique: 'DCSync', id: 'T1003.006', before: 'Missed', after: 'Caught', note: '0 of 6 recorded attack events before the fix, 6 of 6 after.' },
+  { technique: 'Golden Ticket', id: 'T1558.001', before: 'Missed', after: 'Missed', note: 'The rule looks for weak encryption (RC4). The recorded forged ticket used strong encryption (AES), so the rule missed it. It needs a new idea, not a small fix.' },
 ];
 
 export type Finding = {
@@ -91,7 +94,7 @@ export const FINDINGS: Finding[] = [
       - 'MSOL_'
       - 'Sync_'
   condition: selection and not 1 of filter_*`,
-    open: 'You must replace DC01$ and DC02$ with your own domain controllers. Until you do, the rule also fires on them: in the replay, that was three extra alerts from a normal domain controller. With the right name set, only the attack was left.',
+    open: 'You must replace DC01$ and DC02$ with your own domain controllers. Until you do, the rule also fires on them: in the replay, that was 13 extra alerts from two normal domain controllers. With the right names set, only the attacks were left.',
   },
   {
     id: 'D-02',
@@ -114,7 +117,7 @@ condition: selection and not 1 of filter_* | count(ServiceName) by TargetUserNam
   condition:
     field: ServiceName
     gte: 8`,
-    open: 'It converts now, but I have not seen it catch the attack. The recordings hold no Kerberoasting. The next step is to run the attack in a lab and check.',
+    open: 'It converts now, and it sees the ticket in a recorded attack. But that attacker asked for one ticket and the rule waits for eight, so there was no alert. A lower number would catch more and also raise more false alarms. The right number depends on how many of these tickets are normal in your network.',
   },
   {
     id: 'D-03',
@@ -122,6 +125,7 @@ condition: selection and not 1 of filter_* | count(ServiceName) by TargetUserNam
     wrong: [
       'It searched for a service called PSEXEC. The real PsExec service is called PSEXESVC, which does not contain that text. The rule missed the tool it was written for.',
       'It also read the program path from a field called ServiceFileName. The event it uses, 7045, calls that field ImagePath, so the path check could never match.',
+      'And it missed psexec.py, the PsExec copy in the well-known Impacket attack tools. By default it makes up a new service name every time, so a list of names cannot catch it.',
     ],
     before: `suspicious_path:
   ServiceFileName|contains: '\\ADMIN$\\'
@@ -129,12 +133,12 @@ suspicious_name:
   ServiceName|contains:
     - 'PSEXEC'
     - 'PAExec'`,
-    evidenceNote: 'A real 7045 event, from the recording System_7045_namedpipe_privesc.evtx. There is no ServiceFileName in it.',
+    evidenceNote: 'A real 7045 event from PsExec, from the recording “ID7045-7036 PSexec service installation.evtx”. The name is not PSEXEC, and there is no ServiceFileName.',
     evidence: `EventID:      7045
-ServiceName:  WinPwnage
-ImagePath:    %COMSPEC% /c ping -n 1 127.0.0.1 >nul && echo 'WinPwnage' > \\\\.\\pipe\\WinPwnagePipe
+ServiceName:  PSEXESVC
+ImagePath:    %SystemRoot%\\PSEXESVC.exe
 ServiceType:  user mode service`,
-    fix: 'Use the real service names and the real field, and add a check for services that run a command line.',
+    fix: 'Use the real service names and the real field. Add one check for services that run a command line, and one for the pattern psexec.py leaves by default: a random four-letter name plus a random eight-letter program.',
     after: `suspicious_path:
   ImagePath|contains: '\\ADMIN$\\'
 suspicious_name:
@@ -146,19 +150,23 @@ suspicious_name:
 suspicious_smbexec:
   ImagePath|contains|all:
     - '%COMSPEC%'
-    - '/c'`,
-    open: 'The recording it now matches comes from another tool, on one machine. I found no recorded 7045 event from PsExec itself. Three more services in the recordings have made-up names and run plain programs, and the rule still misses them. To catch those you need a list of the services that are normal in your network.',
+    - '/c'
+suspicious_impacket:
+  ServiceName|re: '^[a-zA-Z]{4}$'
+  ImagePath|re: '(?i)^%systemroot%\\\\[a-z]{8}\\.exe$'`,
+    open: 'I found no recording of psexec.py, so I tested that check on 500 events made with Impacket’s own naming code. An attacker who picks their own names gets past it. The recordings also hold other services with made-up names, and the rule still misses them. To catch those you need a list of the services that are normal in your network.',
   },
 ];
 
 export const METHOD = [
   { title: 'Load every rule', body: 'I converted each rule for Splunk with sigma-cli. A rule that does not convert protects nobody.' },
-  { title: 'Replay it on real attacks', body: 'I ran each rule on 37,364 Windows events from 278 public attack recordings. A rule should fire on the attack it is named after.' },
+  { title: 'Replay it on real attacks', body: 'I ran each rule on 50,176 Windows events from 571 public recording files. A rule should fire on the attack it is named after.' },
   { title: 'Fix it and replay again', body: 'After each fix I ran the rule on the same events, and compared it with the public SigmaHQ rule for the same attack where there is one.' },
+  { title: 'Look for false alarms', body: 'I ran the remote service rule on 203 service installs from 7 normal Windows computers. It raised no alarm.' },
 ] as const;
 
 export const LIMITS = [
-  'The recordings are nearly all attacks. They cannot show how many false alarms a rule makes on a normal working day.',
+  'Only the remote service rule was checked for false alarms, and only on quiet computers. The normal logs held too little to check the others.',
   'I ran the rules as database searches (SQLite), not inside Splunk. The Splunk version was converted but not run.',
   'The recordings come from other people’s test labs, some of them years old. Your logs may look different.',
 ] as const;
