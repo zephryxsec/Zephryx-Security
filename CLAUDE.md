@@ -113,6 +113,9 @@ what only this site has. The parts are in `src/components/Page.tsx`: `Hero`, `Ro
   page, referrer hostname and country only. Never log an IP address, a user
   agent or any identifier there, and keep the Do Not Track / Global Privacy
   Control skip; `/privacy/` says exactly this and must change with it.
+- Cloudflare also injects its Web Analytics script at the edge (a dashboard setting,
+  not code here), and the nonce lets it run. `/privacy/` says so. If it is turned off
+  in the dashboard, take that paragraph out and bump `PRIVACY_NOTICE_VERSION`.
 - If this site ever adds anything a reader might copy — a rule, a hash, an
   IOC — follow `zephryx.in`'s standing copy-control rule (see that repo's
   `CLAUDE.md`): nothing that exists to be taken should require a scroll-drag
