@@ -87,6 +87,14 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </Reveal>
       </div>
 
+      {service.sample ? (
+        <p className="mt-6">
+          <Link href={service.sample.href} className="font-mono text-sm text-red-blood hover:underline">
+            {service.sample.label} <span aria-hidden>→</span>
+          </Link>
+        </p>
+      ) : null}
+
       <Reveal>
         <section className="mt-10">
           <h2 className="font-mono text-[11px] tracking-[0.3em] text-red-blood">IN SCOPE</h2>

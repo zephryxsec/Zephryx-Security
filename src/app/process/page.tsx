@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import Cta from '@/components/Cta';
 import Reveal from '@/components/Reveal';
 import { EXTRA_RULES, PROCESS, RULES } from '@/lib/site';
@@ -41,6 +42,12 @@ export default function Process() {
           </Reveal>
         ))}
       </div>
+
+      <p className="mt-6">
+        <Link href="/prepare/" className="font-mono text-sm text-red-blood hover:underline">
+          What to get ready before the test <span aria-hidden>→</span>
+        </Link>
+      </p>
 
       <Reveal>
         <section className="mt-16">
