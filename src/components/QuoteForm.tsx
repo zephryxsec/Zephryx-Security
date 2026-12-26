@@ -144,13 +144,10 @@ function ScopingForm() {
   const disabled = status.state === 'submitting';
 
   return (
-    <form onSubmit={onSubmit} noValidate className="panel clip-corner relative overflow-hidden">
-      <TitleBar label="scoping-request" />
-
-      <div className="space-y-6 p-6 sm:p-8">
+    <form onSubmit={onSubmit} noValidate className="pg-form">
         <Honeypot inputRef={shell.honeypotRef} />
 
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="pg-form__two">
           <TextField
             id="req-name"
             label="Your name"
@@ -206,7 +203,7 @@ function ScopingForm() {
           />
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="pg-form__two">
           <SelectField
             id="req-environment"
             label="Where would testing run?"
@@ -226,11 +223,11 @@ function ScopingForm() {
         </div>
 
         <div>
-          <div className="mb-2 flex items-baseline justify-between gap-3">
-            <label htmlFor="req-notes" className="text-sm font-medium text-ink">
-              Anything else I should know? <span className="font-normal text-ink-dim">(optional)</span>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+            <label htmlFor="req-notes">
+              Anything else I should know? <span>(optional)</span>
             </label>
-            <span className="font-mono text-xs text-ink-dim">
+            <span className="font-mono text-[15px] text-ink-dim">
               {fields.notes.length} / {FORM_LIMITS.notes}
             </span>
           </div>
@@ -243,7 +240,6 @@ function ScopingForm() {
             maxLength={FORM_LIMITS.notes}
             disabled={disabled}
             spellCheck
-            className="w-full resize-y border border-line bg-void/70 p-3.5 text-base leading-relaxed text-ink focus:border-red-deep/70 disabled:opacity-60"
           />
         </div>
 
@@ -271,16 +267,15 @@ function ScopingForm() {
 
         <ResultRegion status={status} />
 
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+        <div className="pg-actions">
           <SubmitButton disabled={disabled} idle="Send request" />
-          <p className="text-sm text-ink-dim">
+          <p>
             Or write to{' '}
-            <a href={`mailto:${MAILBOX.address}`} className="font-mono text-red-blood hover:underline">
+            <a href={`mailto:${MAILBOX.address}`} className="pg-in">
               {MAILBOX.address}
             </a>
           </p>
         </div>
-      </div>
     </form>
   );
 }
@@ -334,17 +329,17 @@ function WaitlistForm() {
         headingRef={shell.doneRef}
         body="I will email you once when scheduling opens. Until then you can read how I work and what I charge."
       >
-        <p className="mt-6 flex flex-wrap gap-x-7 gap-y-3 text-sm font-medium">
-          <Link href="/pricing/" className="text-red-blood hover:underline">
+        <p className="mt-6 flex flex-wrap gap-x-7 gap-y-3">
+          <Link href="/pricing/" className="pg-in">
             See pricing
           </Link>
           <a
             href={NETWORK[1].href}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-red-blood hover:underline"
+            className="pg-in"
           >
-            Read the writeups <span aria-hidden>↗</span>
+            Read the writeups
           </a>
         </p>
       </Done>
@@ -354,13 +349,10 @@ function WaitlistForm() {
   const disabled = status.state === 'submitting';
 
   return (
-    <form onSubmit={onSubmit} noValidate className="panel clip-corner relative overflow-hidden">
-      <TitleBar label="waitlist" />
-
-      <div className="space-y-6 p-6 sm:p-8">
+    <form onSubmit={onSubmit} noValidate className="pg-form">
         <Honeypot inputRef={shell.honeypotRef} />
 
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="pg-form__two">
           <TextField
             id="wl-name"
             label="Your name"
@@ -407,16 +399,15 @@ function WaitlistForm() {
 
         <ResultRegion status={status} />
 
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+        <div className="pg-actions">
           <SubmitButton disabled={disabled} idle="Join the waitlist" />
-          <p className="text-sm text-ink-dim">
+          <p>
             Or write to{' '}
-            <a href={`mailto:${MAILBOX.address}`} className="font-mono text-red-blood hover:underline">
+            <a href={`mailto:${MAILBOX.address}`} className="pg-in">
               {MAILBOX.address}
             </a>
           </p>
         </div>
-      </div>
     </form>
   );
 }
@@ -458,19 +449,6 @@ function useShell(status: Status) {
   return { honeypotRef, mountedAt, doneRef };
 }
 
-function TitleBar({ label }: { label: string }) {
-  return (
-    <div className="flex items-center gap-2 border-b border-line bg-elevated/70 px-4 py-2.5">
-      <span className="h-2.5 w-2.5 rounded-full bg-red-blood/80" />
-      <span className="h-2.5 w-2.5 rounded-full bg-warn/70" />
-      <span className="h-2.5 w-2.5 rounded-full bg-signal/70" />
-      <span className="ml-3 font-mono text-[11px] tracking-wide text-ink-dim">
-        zephryx@security — {label}
-      </span>
-    </div>
-  );
-}
-
 function Honeypot({ inputRef }: { inputRef: React.Ref<HTMLInputElement> }) {
   // visually hidden, off the a11y tree, off tab order
   return (
@@ -483,7 +461,7 @@ function Honeypot({ inputRef }: { inputRef: React.Ref<HTMLInputElement> }) {
 
 function PrivacyLink() {
   return (
-    <Link href="/privacy/" className="text-red-blood underline underline-offset-2 hover:no-underline">
+    <Link href="/privacy/" className="pg-in">
       privacy notice
     </Link>
   );
@@ -498,7 +476,7 @@ function ResultRegion({ status }: { status: Status }) {
       </div>
       <div
         role="alert"
-        className="empty:m-0 border border-red-deep/40 bg-red-ash/10 px-4 py-3 text-sm text-red-blood empty:border-0 empty:p-0"
+        className="empty:m-0 border-l-2 border-red-blood py-1 pl-4 text-[16px] text-ink empty:border-0 empty:p-0"
       >
         {status.state === 'error' ? status.msg : null}
       </div>
@@ -511,15 +489,9 @@ function SubmitButton({ disabled, idle }: { disabled: boolean; idle: string }) {
     <button
       type="submit"
       disabled={disabled}
-      className="clip-tab inline-flex min-h-11 items-center gap-2 border border-red-deep bg-red-core px-7 py-3 font-mono text-sm font-medium text-void transition-all duration-300 hover:shadow-[0_0_30px_-4px_rgba(255,45,75,0.8)] disabled:cursor-not-allowed disabled:opacity-60"
+      className="pg-btn"
     >
-      {disabled ? (
-        <>
-          <span className="animate-blink">▌</span> Sending…
-        </>
-      ) : (
-        idle
-      )}
+      {disabled ? 'Sending' : idle}
     </button>
   );
 }
@@ -536,15 +508,15 @@ function Done({
   children?: ReactNode;
 }) {
   return (
-    <div role="status" className="panel clip-corner p-7 sm:p-9">
+    <div role="status" className="max-w-[60ch]">
       <h2
         ref={headingRef}
         tabIndex={-1}
-        className="font-mono text-2xl font-bold tracking-tight text-ink outline-none"
+        className="outline-none"
       >
-        <span className="text-signal">✓</span> {title}
+        {title}
       </h2>
-      <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-ink-dim">{body}</p>
+      <p className="mt-4">{body}</p>
       {children}
     </div>
   );
@@ -552,16 +524,16 @@ function Done({
 
 function FieldLabel({ htmlFor, label, hint }: { htmlFor: string; label: string; hint?: string }) {
   return (
-    <label htmlFor={htmlFor} className="mb-2 block text-sm font-medium text-ink">
+    <label htmlFor={htmlFor}>
       {label}
-      {hint ? <span className="font-normal text-ink-dim"> ({hint})</span> : null}
+      {hint ? <span> ({hint})</span> : null}
     </label>
   );
 }
 
 function FieldError({ id, error }: { id: string; error?: string }) {
   return error ? (
-    <p id={id} className="mt-1.5 text-sm text-red-blood">
+    <p id={id} className="pg-err">
       {error}
     </p>
   ) : null;
@@ -609,7 +581,6 @@ function TextField({
         spellCheck={false}
         aria-invalid={!!error}
         aria-describedby={error ? errorId : undefined}
-        className="min-h-11 w-full border border-line bg-void/70 px-3.5 py-2.5 text-base text-ink focus:border-red-deep/70 disabled:opacity-60"
       />
       <FieldError id={errorId} error={error} />
     </div>
@@ -641,7 +612,6 @@ function SelectField({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           disabled={disabled}
-          className="min-h-11 w-full appearance-none border border-line bg-void/70 py-2.5 pl-3.5 pr-10 text-base text-ink focus:border-red-deep/70 disabled:opacity-60"
         >
           {options.map((o) => (
             <option key={o.id} value={o.id}>
@@ -651,7 +621,7 @@ function SelectField({
         </select>
         <span
           aria-hidden
-          className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 font-mono text-xs text-ink-dim"
+          className="pointer-events-none absolute bottom-[15px] right-4 font-mono text-ink-dim"
         >
           ▾
         </span>
@@ -678,7 +648,7 @@ function CheckField({
   const errorId = `${useId()}-error`;
   return (
     <div>
-      <div className="flex items-start gap-3">
+      <div className="sv-check">
         <input
           id={id}
           type="checkbox"
@@ -687,9 +657,8 @@ function CheckField({
           disabled={disabled}
           aria-invalid={!!error}
           aria-describedby={error ? errorId : undefined}
-          className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer accent-red-blood"
         />
-        <label htmlFor={id} className="cursor-pointer text-[15px] leading-relaxed text-ink-dim">
+        <label htmlFor={id}>
           {children}
         </label>
       </div>
