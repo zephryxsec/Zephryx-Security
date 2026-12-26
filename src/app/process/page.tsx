@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Cta from '@/components/Cta';
-import Reveal from '@/components/Reveal';
+import { End, Hero, List, Row, Steps } from '@/components/Page';
 import { EXTRA_RULES, PROCESS, RULES } from '@/lib/site';
 import { buildMetadata } from '@/lib/metadata';
 
@@ -12,69 +11,47 @@ export const metadata: Metadata = buildMetadata({
   path: '/process/',
 });
 
-const ALL_RULES = [...RULES.map((r) => `${r.title}. ${r.body}`), ...EXTRA_RULES];
-
 export default function Process() {
   return (
-    <div className="mx-auto max-w-4xl px-5 pt-32 pb-16 sm:px-8">
-      <Reveal>
-        <p className="font-mono text-[11px] tracking-[0.3em] text-red-blood">PROCESS</p>
-        <h1 className="mt-3 font-mono text-4xl font-bold tracking-tight text-ink sm:text-5xl">
-          How an engagement runs
-        </h1>
-        <p className="mt-6 max-w-2xl text-[15px] leading-relaxed text-ink-dim">
-          The same five steps every time, regardless of which service you're scoping. Nothing
-          here is negotiable in the sense of being skipped — the scope of what's tested is what
-          gets discussed on the call.
+    <>
+      <Hero title="How an engagement runs">
+        <p className="pg-lede">
+          The same five steps every time, whichever service you pick. None of them gets skipped. What we talk about on
+          the call is what gets tested.
         </p>
-      </Reveal>
+      </Hero>
 
-      <div className="mt-14 space-y-px border border-line bg-line">
-        {PROCESS.map((step, i) => (
-          <Reveal key={step.n} delay={i * 60}>
-            <article className="bg-surface p-7">
-              <div className="flex items-baseline gap-4">
-                <span className="font-mono text-2xl font-bold text-red-blood">{step.n}</span>
-                <h2 className="font-mono text-xl font-semibold text-ink">{step.title}</h2>
-              </div>
-              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-dim">{step.body}</p>
-            </article>
-          </Reveal>
-        ))}
-      </div>
-
-      <p className="mt-6">
-        <Link href="/prepare/" className="font-mono text-sm text-red-blood hover:underline">
-          What to get ready before the test <span aria-hidden>→</span>
-        </Link>
-      </p>
-
-      <Reveal>
-        <section className="mt-16">
-          <h2 className="font-mono text-2xl font-bold tracking-tight text-ink">Rules I hold myself to</h2>
-          <ol className="mt-8 space-y-3">
-            {ALL_RULES.map((rule, i) => (
-              <li key={rule} className="panel flex items-start gap-4 p-4">
-                <span className="font-mono text-lg font-bold text-red-blood">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <span className="pt-0.5 text-[15px] leading-relaxed text-ink-dim">{rule}</span>
-              </li>
-            ))}
-          </ol>
-        </section>
-      </Reveal>
-
-      <Reveal>
-        <section className="panel clip-corner mt-14 p-7">
-          <h2 className="font-mono text-lg font-semibold text-ink">Have a deadline driving this?</h2>
-          <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink-dim">
-            An audit date, a funding round, a customer's security questionnaire — say so on the
-            scoping call and it starts from your timeline, not a generic one.
+      <Row
+        title="Five steps"
+        sub={
+          <p>
+            <Link href="/prepare/" className="pg-in">
+              What to get ready before the test
+            </Link>
           </p>
-          <Cta className="mt-6" />
-        </section>
-      </Reveal>
-    </div>
+        }
+      >
+        <Steps items={PROCESS} />
+      </Row>
+
+      <Row title="Rules I hold myself to">
+        <div className="pg-two mb-9">
+          {RULES.map((rule) => (
+            <div key={rule.title}>
+              <h3>{rule.title}</h3>
+              <p>{rule.body}</p>
+            </div>
+          ))}
+        </div>
+        <List items={EXTRA_RULES} />
+      </Row>
+
+      <End title="Have a deadline driving this?">
+        <p>
+          An audit date, a funding round, a customer&apos;s security questionnaire: say so on the scoping call and it
+          starts from your timeline, not a generic one.
+        </p>
+      </End>
+    </>
   );
 }

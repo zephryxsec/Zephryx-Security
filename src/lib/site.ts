@@ -68,8 +68,7 @@ export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export const MODE = ENGAGEMENT.accepting
   ? {
       cta: 'Request a scoping call',
-      eyebrow: 'OFFENSIVE SECURITY · AVAILABLE FOR NEW ENGAGEMENTS',
-      status: 'available for new engagements',
+      status: 'Available for new engagements',
       heroNote: 'The scoping call is free. You receive a written proposal before any work begins.',
       contactTitle: 'Request a scoping call',
       contactDescription: `Tell me what you want tested. I reply within ${ENGAGEMENT.replyWithin} to arrange a free call, then send a written proposal with a fixed scope and price.`,
@@ -77,8 +76,7 @@ export const MODE = ENGAGEMENT.accepting
     }
   : {
       cta: 'Join the waitlist',
-      eyebrow: 'OFFENSIVE SECURITY · NEW ENGAGEMENTS PAUSED · WAITLIST OPEN',
-      status: 'new engagements paused · waitlist open',
+      status: 'New engagements are paused. The waitlist is open.',
       heroNote: 'New engagements are paused for now. Join the waitlist and I will email you when scheduling opens.',
       contactTitle: 'Join the waitlist',
       contactDescription:
@@ -101,17 +99,17 @@ export const NETWORK = [
   {
     href: 'https://zephryx.in/',
     host: 'zephryx.in',
-    blurb: 'portfolio & tooling',
+    blurb: 'Portfolio & tooling',
   },
   {
     href: 'https://writeups.zephryx.in/',
     host: 'writeups.zephryx.in',
-    blurb: 'research & writeups',
+    blurb: 'Research & writeups',
   },
   {
     href: 'https://academy.zephryx.in/',
     host: 'academy.zephryx.in',
-    blurb: 'training',
+    blurb: 'Training',
   },
 ] as const;
 
@@ -160,26 +158,22 @@ export const PUBLIC_WORK = [
 ] as const;
 
 /**
- * `external` marks a link to a different origin (the parent research site,
- * not a page on this one) — rendered as a plain anchor opened in a new tab
- * so it never enters client-side routing. The footer already carries a
- * dedicated zephryx.in link in its CONTACT column, so Footer filters this
- * entry out of the ROUTES list rather than showing it twice.
- *
- * `header: false` keeps an entry out of the header only. Contact is covered
- * there by the CTA button; it stays in the footer routes and the sitemap.
+ * Navigation. `primary` items are words in the desktop bar; Home is the
+ * wordmark there and Contact is the button, which follows MODE. `external`
+ * marks another site, opened in a new tab. The footer and the sitemap use the
+ * same list without the external entry.
  */
 export const NAV = [
-  { href: '/', label: 'Home', cmd: '~', external: false, header: true },
-  { href: '/services/', label: 'Services', cmd: 'ls', external: false, header: true },
-  { href: '/pricing/', label: 'Pricing', cmd: 'quote', external: false, header: true },
-  { href: '/process/', label: 'Process', cmd: 'run', external: false, header: true },
-  { href: '/prepare/', label: 'Prepare', cmd: 'check', external: false, header: false },
-  { href: '/sample-report/', label: 'Sample report', cmd: 'cat', external: false, header: false },
-  { href: '/sample-detection-review/', label: 'Sample review', cmd: 'cat', external: false, header: false },
-  { href: '/about/', label: 'About', cmd: 'whoami', external: false, header: true },
-  { href: SITE.parentUrl, label: 'zephryx.in', cmd: 'parent', external: true, header: true },
-  { href: '/contact/', label: 'Contact', cmd: 'handshake', external: false, header: false },
+  { href: '/', label: 'Home', external: false, primary: false },
+  { href: '/services/', label: 'Services', external: false, primary: true },
+  { href: '/pricing/', label: 'Pricing', external: false, primary: true },
+  { href: '/process/', label: 'Process', external: false, primary: true },
+  { href: '/sample-report/', label: 'Sample report', external: false, primary: true },
+  { href: '/sample-detection-review/', label: 'Sample review', external: false, primary: false },
+  { href: '/prepare/', label: 'Prepare', external: false, primary: false },
+  { href: '/about/', label: 'About', external: false, primary: true },
+  { href: '/contact/', label: MODE.cta, external: false, primary: false },
+  { href: SITE.parentUrl, label: 'zephryx.in', external: true, primary: true },
 ] as const;
 
 /* ------------------------------------------------------------------ pricing */

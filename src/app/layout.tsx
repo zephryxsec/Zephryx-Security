@@ -4,8 +4,8 @@ import { SERVICES, SITE, SOCIALS } from '@/lib/site';
 import { clampDescription } from '@/lib/metadata';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
-import Backdrop from '@/components/Backdrop';
 import './globals.css';
+import './pages.css';
 
 /**
  * Built entirely from first-party constants, so the inline script carries no
@@ -104,14 +104,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           // eslint-disable-next-line react/no-danger
           dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }}
         />
-        {/* .reveal starts at opacity:0 until an IntersectionObserver fires on
-            scroll — with JS disabled that observer never runs, so this
-            forces every section (including the lead-capture form) visible
-            instead of leaving a JS-disabled visitor looking at a blank page. */}
-        <noscript>
-          <style>{'.reveal { opacity: 1 !important; transform: none !important; }'}</style>
-        </noscript>
-
         <script
           type="application/ld+json"
           // eslint-disable-next-line react/no-danger
@@ -120,17 +112,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-red-core focus:px-4 focus:py-2 focus:font-mono focus:text-sm focus:text-void"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-red-core focus:px-4 focus:py-2 focus:font-mono focus:text-white"
         >
-          skip to content
+          Skip to content
         </a>
 
-        <Backdrop />
         <Nav />
 
         {/* tabIndex lets the skip link move focus here, not just scroll here —
             without it the next Tab lands back in the nav it was meant to skip. */}
-        <main id="main" tabIndex={-1} className="relative z-10">
+        <main id="main" tabIndex={-1} className="pg">
           {children}
         </main>
 

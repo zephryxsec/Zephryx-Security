@@ -8,14 +8,14 @@ const RESET_MS = 2200;
 type Result = 'idle' | 'copied' | 'failed';
 
 const LABEL: Record<Result, string> = {
-  idle: 'copy',
-  copied: 'copied',
-  failed: 'failed',
+  idle: 'Copy',
+  copied: 'Copied',
+  failed: 'Failed',
 };
 
 /**
- * Copy control for something on the page a reader may want to take:
- * a rule, a checklist. Pairs with the value rather than replacing it,
+ * Copy control for a single value shown on the page — an address, a
+ * fingerprint, an identifier. Pairs with the value rather than replacing it,
  * because the point is to take what you can already read.
  *
  * Rendered only after mount: copying is impossible without JavaScript, and a
@@ -41,12 +41,12 @@ export default function CopyValue({ value, label }: { value: string; label?: str
         type="button"
         onClick={() => void copyText(value).then((ok) => setResult(ok ? 'copied' : 'failed'))}
         aria-label={`Copy ${label ?? value}`}
-        className={`shrink-0 border min-h-8 px-3 font-mono text-xs transition-colors ${
+        className={`shrink-0 border min-h-[32px] px-3 py-1 font-mono text-[14px] transition-colors ${
           result === 'copied'
             ? 'border-signal/70 text-ink'
             : result === 'failed'
               ? 'border-warn/70 text-ink'
-              : 'border-line text-ink-dim hover:border-red-deep/70 hover:text-red-blood'
+              : 'border-ink-faint text-ink-dim hover:border-ink hover:text-ink'
         }`}
       >
         {LABEL[result]}

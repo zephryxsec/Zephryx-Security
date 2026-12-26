@@ -75,6 +75,28 @@ Two rules worth stating outright:
 - **Never reflect a secret or an upstream error to the client.** Generic
   message to the visitor, detail to `console.error`.
 
+## The design: the Services signal
+
+The same frame as `zephryx.in` (type, gutter, bar, footer, rows, buttons; prefix
+`pg-` in `src/app/pages.css`), kept calm because buyers read it. Prefix `sv-` is
+what only this site has. The parts are in `src/components/Page.tsx`: `Hero`, `Row`,
+`Facts`, `List`, `Steps`, `End`. Build a new page from those.
+
+- **The signal is one channel for each entry in `SERVICES`.** A service page lights
+  only its own channel, other pages light all of them, the 404 has only noise. The
+  caption is worked out from the same array, so keep it that way.
+- **The home page opens with the site's own job, not the signal** (the owner's call,
+  December 2026: with one big signal on each, the sites looked alike). Here it is an
+  example scope with its price, from `PRICING`. Inner pages keep the signal, small
+  enough that the content under it is in view.
+- It moves for a few seconds and then stops, so it needs no pause button.
+- Noise is grey and only signal is red. Red is for buttons and small accents, not
+  whole sections, and the text on a red button is white.
+- Every surface follows the theme. Severity and result colours are a small square
+  next to the word, and the word stays on an ink token.
+- No `$` prompts, window dots, blinking cursors, glow or clipped corners.
+- `ServerAnswer` on the 404 prints the status and headers it really got.
+
 ## Other things worth knowing
 
 - `npm run lint` is not usable — there's no ESLint config, so `next lint`
