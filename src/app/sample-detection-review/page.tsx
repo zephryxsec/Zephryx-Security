@@ -9,7 +9,7 @@ import { getService, MODE } from '@/lib/site';
 export const metadata: Metadata = buildMetadata({
   title: 'Sample detection review',
   description:
-    'Seven real alert rules, replayed on real attack recordings. Three were broken. See what was wrong, the proof, the fix, and what the rules still miss.',
+    'Seven real alert rules, replayed on real attack recordings. Four missed their own attack. See what was wrong, the proof, the fix, and what the rules still miss.',
   path: '/sample-detection-review/',
 });
 
@@ -149,7 +149,8 @@ export default function SampleDetectionReview() {
         <List items={LIMITS} out />
         <p className="mt-6">
           You can check this yourself. The recordings are in <Ext href={LINKS.recordings}>EVTX-ATTACK-SAMPLES</Ext> and{' '}
-          <Ext href={LINKS.recordings2}>EVTX-to-MITRE-Attack</Ext>, and open in the Windows Event Viewer. The normal logs
+          <Ext href={LINKS.recordings2}>EVTX-to-MITRE-Attack</Ext>, which open in the Windows Event Viewer, and in{' '}
+          <Ext href={LINKS.recordings3}>OTRF Security-Datasets</Ext>, which are JSON text files. The normal logs
           are in <Ext href={LINKS.normal}>evtx-baseline</Ext>. The rules I compared with are in{' '}
           <Ext href={LINKS.sigmahq}>SigmaHQ</Ext>.
         </p>
